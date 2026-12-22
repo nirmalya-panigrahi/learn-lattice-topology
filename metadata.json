@@ -1,0 +1,6 @@
+{
+  "name": "Lemma & Lattice",
+  "description": "Interactive single-concept visual guide to IMO and INMO topology, matching, and lattice geometry theorems with KaTeX math formatting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

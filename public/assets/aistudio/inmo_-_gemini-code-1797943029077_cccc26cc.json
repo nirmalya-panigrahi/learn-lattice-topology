@@ -1,0 +1,172 @@
+{
+  "app_id": "imo_inmo_extremal_topo_canvas",
+  "target_level": "IMO / INMO Olympiad",
+  "scope_exclusions": [
+    "basic counting and elementary permutations/combinations",
+    "introductory graph definitions (degree, path, tree basics)",
+    "routine textbook pigeonhole exercises"
+  ],
+  "unified_canvas_contract": {
+    "coordinate_systems": ["planar_r2", "bipartite_layers", "hasse_poset", "boolean_cube_n", "simplicial_nerve"],
+    "shared_state_channels": [
+      "active_theorem_id",
+      "object_payload",
+      "certificate_witness",
+      "invariant_readouts",
+      "boundary_mode",
+      "pitfall_highlight_id"
+    ],
+    "invariant_hud_fields": [
+      "euler_or_complex_characteristic",
+      "slack_or_deficiency",
+      "extremal_gap",
+      "parity_or_degree_signature"
+    ]
+  },
+  "sections": [
+    {
+      "id": "topological_embeddings",
+      "title": "Topological Graph Bounds & Embeddings",
+      "canvas_modes": ["planar_r2", "simplicial_nerve"],
+      "theorems": [
+        {
+          "id": "euler_genus_defect",
+          "name": "Euler Characteristic & Genus Defect on Cellular Complexes",
+          "statement": "For a connected cellular embedding of a graph on a closed orientable surface of genus g, V - E + F = 2 - 2g; for a simple graph with girth r >= 3, E <= (r/(r-2))*(V - 2 + 2g).",
+          "key_invariants": [
+            "chi = V - E + F",
+            "genus g >= 0",
+            "face-edge incidence sum sum(deg(f)) = 2E"
+          ],
+          "degenerate_and_boundary_limits": {
+            "tight_extremal_equality": "Platonic 1-skeleta (K_4, cube, octahedron, dodecahedron, icosahedron) at g = 0; Heawood embedding of K_7 on torus (g = 1).",
+            "disconnected_components": "For c components, sum(V_i - E_i + F_i) = 2c - 2g; forgetting c inflates apparent genus.",
+            "minimal_counterexample": "Applying E <= 3V - 6 to K_3,3 (bipartite, r = 4) gives 9 <= 12 (false alarm: fails to certify non-planarity)."
+          },
+          "draggable_visual_controls": [
+            { "control": "drag_vertices", "effect": "Recomputes edge crossings and flags non-planar self-intersections live." },
+            { "control": "toggle_genus_handle", "effect": "Routes conflicting edges through orientable handles and updates chi." },
+            { "control": "cycle_girth_filter", "effect": "Switches between triangle-free (r >= 4) and girth-r degree caps." }
+          ],
+          "imo_inmo_use_cases": [
+            "Proving upper bounds on edges in geometric graphs with forbidden 4-cycles or C_6 subdivisions.",
+            "Counting regions cut by chords/arcs on a disk via dual-tree Euler reduction."
+          ],
+          "common_pitfalls": [
+            "Treating a plane drawing with crossings as a valid cellular embedding with F = number of visual regions.",
+            "Using V - E + F = 2 on non-orientable surfaces (e.g., projective plane) without adjusting genus."
+          ]
+        },
+        {
+          "id": "crossing_lemma_reductions",
+          "name": "Crossing Lemma & Probabilistic Subsampling",
+          "statement": "For any simple graph G with E >= 4V, the crossing number cr(G) >= c * E^3 / V^2 (with c = 1/64 for standard probabilistic proof, sharper constants asymptotically).",
+          "key_invariants": [
+            "subsampled expectation E[E_p - cr(G_p)]",
+            "planar cap E_p - cr(G_p) <= 3V_p - 6",
+            "edge-to-vertex ratio E/V"
+          ],
+          "degenerate_and_boundary_limits": {
+            "tight_extremal_equality": "Sparse regimes where E < 4V (cr(G) can be 0 even with non-trivial density).",
+            "disconnected_components": "Isolated vertices inflate V in E^3/V^2; must strip or track active support.",
+            "minimal_counterexample": "K_5 (V = 5, E = 10, E/V = 2 < 4): blind plug-in gives cr >= 1000/15625 (useless); Euler bound cr >= 1 is sharp."
+          },
+          "draggable_visual_controls": [
+            { "control": "drag_sampling_probability_p", "effect": "Animates induced subgraph G_p and plots E[3V_p - 6] vs E[E_p - cr(G_p)]." },
+            { "control": "drag_edge_bundles", "effect": "Tests whether bundling parallel-like routing reduces cr(G) below the bound." }
+          ],
+          "imo_inmo_use_cases": [
+            "Szemerédi-Trotter-style point-line incidence bounds in Olympiad combinatorics.",
+            "Lower-bounding distinct distances or unit-area triangles in finite point sets."
+          ],
+          "common_pitfalls": [
+            "Applying the E >= 4V regime formula to dense multigraphs or graphs with parallel edges.",
+            "Forgetting that cr(G_p) is convex/monotone only after fixing a drawing of G and restricting it."
+          ]
+        },
+        {
+          "id": "kuratowski_obstructions",
+          "name": "Kuratowski Minors, Subdivisions & Planarity Certifiers",
+          "statement": "A finite graph is planar if and only if it contains no subdivision (equivalently no minor) of K_5 or K_3,3.",
+          "key_invariants": [
+            "branch-vertex degree >= 3 in subdivisions",
+            "minor contraction preservation of non-planarity",
+            "Jordan curve separation of cycles"
+          ],
+          "degenerate_and_boundary_limits": {
+            "tight_extremal_equality": "Exact K_5 and K_3,3 embeddings with a single highlighted crossing witness.",
+            "disconnected_components": "Planarity is component-wise, whereas minor obstructions live inside a single component.",
+            "minimal_counterexample": "Petersen graph (not planar, no K_5 subgraph, contains K_3,3 minor via edge contractions)."
+          },
+          "draggable_visual_controls": [
+            { "control": "contract_or_smooth_edges", "effect": "Highlights degree-2 smoothing vs edge contraction steps." },
+            { "control": "highlight_witness_branch_sets", "effect": "Colors the 3+3 or 5 branch sets to verify Kuratowski extraction." }
+          ],
+          "imo_inmo_use_cases": [
+            "Constructing explicit non-embeddable incidence or communication graphs in Olympiad proofs.",
+            "Distinguishing subgraph-freeness from topological-minor-freeness."
+          ],
+          "common_pitfalls": [
+            "Confusing topological minors (subdivisions) with general graph minors (contractions allowed).",
+            "Assuming a graph with fewer edges than K_3,3 cannot contain a K_3,3 subdivision."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matchings_and_orders",
+      "title": "Matching, Flows & Order Certifiers",
+      "canvas_modes": ["bipartite_layers", "hasse_poset"],
+      "theorems": [
+        {
+          "id": "hall_deficiency_duality",
+          "name": "Hall's Marriage Theorem & Deficiency Obstructions",
+          "statement": "In a bipartite graph (A, B, E), the maximum matching size is |A| - max_{S subset A} (|S| - |N(S)|); a complete A-matching exists iff |N(S)| >= |S| for all S subset A.",
+          "key_invariants": [
+            "deficiency def(S) = |S| - |N(S)|",
+            "alternating/augmenting tree frontier",
+            "tight Hall sets (|N(S)| = |S|)"
+          ],
+          "degenerate_and_boundary_limits": {
+            "tight_extremal_equality": "Regular bipartite graphs with at least one edge (def = 0 for all non-empty S).",
+            "disconnected_components": "Each bipartite component has its own independent deficiency witness.",
+            "minimal_counterexample": "A = {a1, a2}, B = {b1}, both adjacent to b1: S = A gives def(A) = 1, max matching = 1."
+          },
+          "draggable_visual_controls": [
+            { "control": "drag_partition_boundary", "effect": "Adjusts edge incidence and recomputes the worst-case Hall witness S in real time." },
+            { "control": "step_augmenting_path", "effect": "Flips matching edges along a witness path until no augmentation exists." }
+          ],
+          "imo_inmo_use_cases": [
+            "Latin transversal, matrix-entry covering, and bipartite decomposition problems.",
+            "Proving existence of systems of distinct representatives under parity/modular constraints."
+          ],
+          "common_pitfalls": [
+            "Checking Hall's condition only on singleton vertices or only on the full set A.",
+            "Assuming |A| = |B| and |N(S)| >= |S| for all S implies a unique perfect matching."
+          ]
+        },
+        {
+          "id": "konig_gallai_duality",
+          "name": "König-Egerváry & Gallai Duality Certificates",
+          "statement": "In any bipartite graph, nu(G) = tau(G); for any graph on n vertices with no isolated vertices, alpha(G) + beta(G) = n and nu(G) + tau(G) = n.",
+          "key_invariants": [
+            "matching number nu(G)",
+            "vertex cover tau(G)",
+            "independence alpha(G) and edge cover beta(G)"
+          ],
+          "degenerate_and_boundary_limits": {
+            "tight_extremal_equality": "C_4 and trees (bipartite: nu = tau); odd cycles C_5 (nu = 2, tau = 3, gap = 1).",
+            "disconnected_components": "All four parameters are additive over connected components.",
+            "minimal_counterexample": "Triangle K_3: nu = 1, tau = 2, alpha = 1, beta = 2 (Gallai holds; Konig fails)."
+          },
+          "draggable_visual_controls": [
+            { "control": "toggle_witness_overlay", "effect": "Swaps between matched edges and minimum vertex cover with Konig orientation." },
+            { "control": "inject_odd_cycle_chord", "effect": "Shows the exact nu vs tau divergence when bipartiteness breaks." }
+          ],
+          "imo_inmo_use_cases": [
+            "Minimax chessboard/grid covering arguments in INMO and IMO shortlists.",
+            "Translating packing problems into dual hitting-set bounds."
+          ],
+          "common_pitfalls": [
+            "Applying nu = tau to non-bipartite graphs after deleting a single 'almost-bipartite' edge.",
+            "Mixing up Gall

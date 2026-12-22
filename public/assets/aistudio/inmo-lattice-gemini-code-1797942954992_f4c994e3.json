@@ -1,0 +1,358 @@
+{
+  "app_title": "Z^n Olympiad Lattice Lab",
+  "target_level": "IMO / INMO",
+  "shared_canvas_spec": {
+    "dimensions": ["2D", "3D"],
+    "default_dimension": "2D",
+    "lattice_default": "Z^n",
+    "global_overlays": [
+      "fundamental_domain",
+      "primitive_rays",
+      "voronoi_cells",
+      "determinant_hud",
+      "boundary_snap_guides"
+    ],
+    "camera_controls": [
+      "pan",
+      "zoom",
+      "3d_orbit",
+      "slice_plane_z"
+    ]
+  },
+  "sections": [
+    {
+      "id": "measure_and_packing",
+      "title": "Measure, Shifts, and Packing Bounds",
+      "olympiad_role": "Converts counting and modular-remainder conditions into volume comparisons and shortest-vector lower bounds.",
+      "theorems": [
+        {
+          "id": "blichfeldt_translation",
+          "name": "Blichfeldt's Translation Theorem",
+          "dimension_support": ["2D", "3D"],
+          "statement": "If S is a measurable subset of R^n with vol(S) > det(Lambda), then there exist two distinct points x, y in S such that x - y is in Lambda.",
+          "key_invariants": [
+            "Lattice covolume det(Lambda) is invariant under unimodular basis changes.",
+            "Sum of indicator measures of translated pieces S_v = S intersect (v + F) equals vol(S)."
+          ],
+          "degenerate_and_boundary_limits": [
+            "Exact equality vol(S) = det(Lambda) does not guarantee distinct overlapping translates (counterexample: a single fundamental parallelepiped F).",
+            "Disconnected or thin sets with large measure can still fold onto the same coset.",
+            "In 3D, a thin slab spanning multiple periods can satisfy the bound while having small inradius."
+          ],
+          "draggable_controls": [
+            {
+              "control": "set_scale_factor",
+              "affects": "Area/volume of S relative to fundamental domain F."
+            },
+            {
+              "control": "shear_basis_matrix",
+              "affects": "Deforms F while keeping det(Lambda) fixed."
+            },
+            {
+              "control": "coset_fold_toggle",
+              "affects": "Projects all pieces of S into F to highlight collision regions."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Proving existence of nonzero integer solutions to modular or fractional-part systems.",
+            "Bounding densities of subsets of R^n avoiding prescribed difference sets."
+          ],
+          "common_pitfalls": [
+            "Assuming the colliding pair x - y must lie inside S itself rather than being a difference of two points in S.",
+            "Forgetting strict inequality (> det(Lambda)) when using standard phrasing."
+          ]
+        },
+        {
+          "id": "thue_lattice_packing",
+          "name": "2D Lattice Packing & Thue Density Bound",
+          "dimension_support": ["2D", "3D"],
+          "statement": "For any packing of congruent disks in R^2, the density is at most pi / (2 * sqrt(3)) approx 0.9069, achieved by hexagonal lattices.",
+          "key_invariants": [
+            "Minimum center-to-center distance d_min = 2r sets the packing radius.",
+            "Hexagonal lattice kissing number is 6; 3D cubic lattice sphere packing density is pi / 6 approx 0.5236 for comparison."
+          ],
+          "degenerate_and_boundary_limits": [
+            "Square lattice packing drops density to pi / 4 approx 0.7854.",
+            "Degenerate collinear centers collapse packing density to 0.",
+            "In 3D, switching from Z^3 to FCC/HCP raises density from pi / 6 to pi / (3 * sqrt(2)) approx 0.7405."
+          ],
+          "draggable_controls": [
+            {
+              "control": "lattice_angle_theta",
+              "affects": "Interpolates between rectangular and hexagonal 2D lattices."
+            },
+            {
+              "control": "disk_radius_r",
+              "affects": "Expands disks until tangency or overlap occurs."
+            },
+            {
+              "control": "packing_mode_toggle",
+              "affects": "Switches between lattice packings and general disk arrangements."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Maximal non-overlapping configurations in Olympiad combinatorics and geometry.",
+            "Lower-bounding shortest nonzero vectors via sphere-packing volume arguments."
+          ],
+          "common_pitfalls": [
+            "Applying the Z^2 square-grid bound instead of the optimal hexagonal lattice bound.",
+            "Confusing local kissing-number optimality with global packing density."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convexity_and_symmetry",
+      "title": "Symmetric Convexity and Linear Forms",
+      "olympiad_role": "Upgrades Blichfeldt's difference x - y in Lambda to an actual lattice point inside a scaled body.",
+      "theorems": [
+        {
+          "id": "minkowski_convex_body",
+          "name": "Minkowski's Convex Body Theorem",
+          "dimension_support": ["2D", "3D"],
+          "statement": "If K is a compact, convex, centrally symmetric set in R^n (x in K implies -x in K) with vol(K) >= 2^n * det(Lambda), then K contains a nonzero point of Lambda.",
+          "key_invariants": [
+            "Midpoint convexity: if x, y in K, then (x - y) / 2 = (x + (-y)) / 2 is in K.",
+            "Scaling law: vol(tK) = t^n * vol(K)."
+          ],
+          "degenerate_and_boundary_limits": [
+            "Compactness matters: open sets with vol(K) = 2^n * det(Lambda) can miss nonzero lattice points (e.g., (-1, 1)^n).",
+            "Flattened segments or 2D slabs inside 3D can have zero 3D volume while still containing lattice lines if aligned."
+          ],
+          "draggable_controls": [
+            {
+              "control": "body_shape_selector",
+              "affects": "Morphs K between symmetric parallelogram, octagon, ellipse, and 3D octahedron/ellipsoid."
+            },
+            {
+              "control": "dilation_factor",
+              "affects": "Scales K across the 2^n * det(Lambda) threshold with live witness-point highlight."
+            },
+            {
+              "control": "boundary_openness_toggle",
+              "affects": "Tests strict vs non-strict boundary inclusion."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Proving existence of small integer solutions to homogeneous linear congruences.",
+            "Constructing lattice points inside skewed regions in number theory problems."
+          ],
+          "common_pitfalls": [
+            "Dropping central symmetry around the origin (translated convex sets of huge area can contain zero lattice points).",
+            "Forgetting the 2^n factor in higher-dimensional or 3D slice reductions."
+          ]
+        },
+        {
+          "id": "minkowski_linear_forms",
+          "name": "Minkowski's Linear Forms / Determinant Bound",
+          "dimension_support": ["2D", "3D"],
+          "statement": "For a system of n linear forms L_i(x) with |det(L)| = det(Lambda) and positive bounds c_1 ... c_n with prod(c_i) >= det(Lambda), there exists nonzero x in Lambda with |L_i(x)| <= c_i (strict inequality if prod(c_i) > det(Lambda)).",
+          "key_invariants": [
+            "Affine pullback maps parallelepipeds { |L_i(x)| <= c_i } to symmetric boxes.",
+            "Product of bound ratios controls existence rather than individual coordinate sizes."
+          ],
+          "degenerate_and_boundary_limits": [
+            "Singular L (det(L) = 0) collapses the image onto a lower-dimensional subspace.",
+            "Extreme aspect ratios push witness points onto coordinate faces of the bounding box."
+          ],
+          "draggable_controls": [
+            {
+              "control": "form_matrix_sliders",
+              "affects": "Skews and rotates the constraint parallelepiped."
+            },
+            {
+              "control": "bound_ratios",
+              "affects": "Adjusts c_i while keeping prod(c_i) fixed."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Simultaneous Diophantine approximation and Pell-type inequalities.",
+            "Bounding norms of integer vectors under linear constraints."
+          ],
+          "common_pitfalls": [
+            "Treating the image box as axis-aligned in Z^n without accounting for the basis change.",
+            "Ignoring strict vs non-strict inequalities at equality."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visibility_farey_and_obstructions",
+      "title": "Visibility, Farey Geometry, and Boundary Obstructions",
+      "olympiad_role": "Connects coprimality, continued fractions, and line-of-sight counting to exact unimodular area-1 triangles.",
+      "theorems": [
+        {
+          "id": "farey_primitive_cone",
+          "name": "Farey Neighbor & Coprime Cone Lemma",
+          "dimension_support": ["2D"],
+          "statement": "Adjacent Farey fractions a/b < c/d satisfy bc - ad = 1, so the lattice vectors (b, a) and (d, c) form a basis of Z^2 with parallelogram area 1.",
+          "key_invariants": [
+            "Determinant |det([v1, v2])| = 1 iff {v1, v2} is a Z-basis of Z^2.",
+            "Mediant (a+c)/(b+d) corresponds to vector sum v1 + v2."
+          ],
+          "degenerate_and_boundary_limits": [
+            "Collinear rays (gcd > 1) block visibility from the origin and break unimodularity.",
+            "Farey order N = 1 degenerates to boundary rays (1, 0) and (1, 1) on the first quadrant."
+          ],
+          "draggable_controls": [
+            {
+              "control": "farey_order_n",
+              "affects": "Populates primitive rays and Farey intervals up to denominator N."
+            },
+            {
+              "control": "cone_pair_scrub",
+              "affects": "Highlights the fundamental triangle and mediant subdivision."
+            },
+            {
+              "control": "shadow_ray_toggle",
+              "affects": "Shows occluded lattice points behind visible primitive vectors."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Counting visible lattice points inside sectors or triangles.",
+            "Proving uniqueness/minimality of rational approximations."
+          ],
+          "common_pitfalls": [
+            "Assuming any two coprime vectors form a Z-basis (determinant must be +-1, not merely gcd = 1).",
+            "Forgetting the origin (0, 0) has no direction."
+          ]
+        },
+        {
+          "id": "ford_circles_tangency",
+          "name": "Ford Circles & Diophantine Tangency",
+          "dimension_support": ["2D"],
+          "statement": "For reduced fraction p/q, the Ford circle C(p/q) has center (p/q, 1/(2q^2)) and radius 1/(2q^2); distinct Ford circles are interior-disjoint and are tangent iff |p1*q2 - p2*q1| = 1.",
+          "key_invariants": [
+            "Distance between centers equals sum of radii precisely for Farey neighbors.",
+            "Vertical projection maps tangency chains directly onto Stern-Brocot intervals."
+          ],
+          "degenerate_and_boundary_limits": [
+            "Baseline y = 0 acts as the limiting circle for q -> infinity.",
+            "Unreduced fractions (gcd(p, q) > 1) violate disjointness if included."
+          ],
+          "draggable_controls": [
+            {
+              "control": "max_denominator_q",
+              "affects": "Renders Ford circles up to denominator Q."
+            },
+            {
+              "control": "interval_zoom",
+              "affects": "Magnifies tangent chains around an irrational target alpha."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Visualizing Hurwitz-style approximation gaps |alpha - p/q| < 1 / (sqrt(5) * q^2).",
+            "Bounding denominators in Olympiad Diophantine inequalities."
+          ],
+          "common_pitfalls": [
+            "Forgetting the 1 / (2q^2) factor (confusing radius with 1/q^2).",
+            "Applying tangency criteria to non-coprime pairs."
+          ]
+        },
+        {
+          "id": "pick_boundary_obstruction",
+          "name": "Pick Boundary Obstruction & Reeve Counterexamples",
+          "dimension_support": ["2D", "3D"],
+          "statement": "Pick's theorem (A = i + b/2 - 1) holds only for simple lattice polygons in R^2; it fails for self-intersecting polygons, holes, and has no direct analogue in R^3.",
+          "key_invariants": [
+            "Euler characteristic chi governs triangulation counts in 2D.",
+            "Reeve tetrahedra T_k with vertices (0,0,0), (1,0,0), (0,1,0), (1,1,k) have no interior or other boundary lattice points yet volume k/6."
+          ],
+          "degenerate_and_boundary_limits": [
+            "Collinear boundary vertices increase b without changing the polygon's geometric shape.",
+            "In 3D, k -> infinity gives unbounded volume with fixed 4 lattice points."
+          ],
+          "draggable_controls": [
+            {
+              "control": "polygon_vertex_drag",
+              "affects": "Snaps vertices to Z^2 and flags self-intersections."
+            },
+            {
+              "control": "reeve_parameter_k",
+              "affects": "Stretches the 3D tetrahedron along z while keeping lattice-point count at 4."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Spotting invalid 'Pick's theorem' shortcuts in Olympiad geometry proofs.",
+            "Constructing counterexamples to naive lattice-point counting conjectures."
+          ],
+          "common_pitfalls": [
+            "Trying to apply Pick's formula to 3D polyhedra or non-simple regions.",
+            "Miscounting boundary points along slanted edges with gcd > 1."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unimodular_reduction",
+      "title": "Unimodular Change of Basis and Reduction",
+      "olympiad_role": "Replaces brute-force coordinate search with canonical short bases that preserve lattice geometry.",
+      "theorems": [
+        {
+          "id": "sl_n_z_equivalence",
+          "name": "SL_n(Z) Equivalence & Fundamental Domains",
+          "dimension_support": ["2D", "3D"],
+          "statement": "Two bases B and B' generate the same lattice Lambda iff B' = B * U for some unimodular matrix U in GL_n(Z) (|det(U)| = 1); orientation-preserving changes lie in SL_n(Z).",
+          "key_invariants": [
+            "det(Lambda) = |det(B)| is invariant under unimodular multiplication.",
+            "Inverse matrix U^(-1) also has integer entries."
+          ],
+          "degenerate_and_boundary_limits": [
+            "det(U) = 0 loses rank (not a basis).",
+            "|det(U)| >= 2 yields a sublattice of index |det(U)| rather than Lambda itself."
+          ],
+          "draggable_controls": [
+            {
+              "control": "shear_step_button",
+              "affects": "Applies elementary row/column shears v_i <- v_i +- k * v_j."
+            },
+            {
+              "control": "swap_reflect_toggle",
+              "affects": "Tests det(U) = -1 vs det(U) = +1."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Reducing quadratic forms and proving solvability of Pell/Markoff-type equations.",
+            "Checking whether a candidate set of vectors spans Z^n."
+          ],
+          "common_pitfalls": [
+            "Assuming integer entries with det = 2 still generate the full lattice.",
+            "Confusing unimodularity over Z with orthogonality over R."
+          ]
+        },
+        {
+          "id": "lagrange_gauss_reduction",
+          "name": "2D Lagrange-Gauss Lattice Reduction",
+          "dimension_support": ["2D"],
+          "statement": "A basis (v1, v2) of a 2D lattice is Gauss-reduced if ||v1|| <= ||v2|| <= ||v2 - m*v1|| for all m in Z, which forces |<v1, v2>| <= ||v1||^2 / 2 (angle between 60 and 120 degrees).",
+          "key_invariants": [
+            "v1 is guaranteed to be a shortest nonzero vector of the lattice.",
+            "Covector area ||v1|| * ||v2|| * sin(phi) = det(Lambda) stays constant."
+          ],
+          "degenerate_and_boundary_limits": [
+            "phi = 60 degrees or 120 degrees gives the hexagonal kissing boundary.",
+            "phi = 90 degrees gives an orthogonal (rectangular) basis."
+          ],
+          "draggable_controls": [
+            {
+              "control": "step_reduction_btn",
+              "affects": "Executes one Euclidean-style projection/swap step with norm trace."
+            },
+            {
+              "control": "angle_indicator",
+              "affects": "Highlights the [60 deg, 120 deg] reduction window."
+            }
+          ],
+          "imo_inmo_use_cases": [
+            "Finding shortest nonzero vectors in Olympiad inequality proofs.",
+            "Classifying binary quadratic forms up to unimodular equivalence."
+          ],
+          "common_pitfalls": [
+            "Stopping after one subtraction when the new vector becomes shorter than v1 and requires a swap.",
+            "Assuming a reduced basis in 2D is always orthogonal."
+          ]
+        }
+      ]
+    }
+  ]
+}
