@@ -5,10 +5,9 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
-  const base = process.env.VITE_BASE_PATH || '/';
 
   return {
-    base,
+    base: '/learn-lattice-topology',
     plugins: [
       react(),
       tailwindcss(),
