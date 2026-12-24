@@ -49,6 +49,11 @@ export interface RawSectionRecord {
 export interface TheoremItem {
   id: string;
   index: number;
+  track: 'graphs' | 'lattices';
+  stageNumber: number;
+  stageTitle: string;
+  buildsOnId?: string;
+  buildsOnLabel?: string;
   name: string;
   shortTitle: string;
   sectionId: string;

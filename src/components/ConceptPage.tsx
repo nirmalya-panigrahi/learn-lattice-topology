@@ -2,6 +2,7 @@ import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
 import {getAnatomyBlueprint} from '../data/diagramAnatomy';
 import {getTheoremTabLabel} from '../data/mathTabLabels';
+import {PEDAGOGY_NOTES} from '../data/pedagogyNotes';
 import type {TheoremItem} from '../types/curriculum';
 import {InteractiveConceptDiagram} from './InteractiveConceptDiagram';
 import {MathTex, MathText} from './MathTex';
@@ -35,16 +36,18 @@ export function ConceptPage({
   }, [theorem.id]);
 
   const {guide} = theorem;
+  const pedagogy = PEDAGOGY_NOTES[theorem.id];
   const anatomy = useMemo(() => getAnatomyBlueprint(theorem.id, guide), [theorem.id, guide]);
+  const trackLabel = theorem.track === 'graphs' ? 'Track 01 · Topology & Matching' : 'Track 02 · Lattice Geometry';
 
   return (
     <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-8">
-      {/* Minimal math-formatted single-line sibling tab bar */}
+      {/* Minimal math-formatted progressive tab bar within the active track */}
       {siblings.length > 1 && (
         <div
-          className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200/80"
+          className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-200/80"
           role="tablist"
-          aria-label="Concepts in this section"
+          aria-label="Steps in this track"
         >
           {siblings.map((item) => {
             const active = item.id === theorem.id;
@@ -55,12 +58,15 @@ export function ConceptPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onNavigate(item.id)}
-                className={`px-3.5 py-2 text-sm font-medium rounded-t-md border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-2 text-xs sm:text-sm font-medium rounded-t-md border-b-2 transition-colors whitespace-nowrap shrink-0 flex items-baseline gap-1.5 cursor-pointer ${
                   active
                     ? 'border-blue-700 text-blue-800'
                     : 'border-transparent text-slate-500 hover:text-slate-900'
                 }`}
               >
+                <span className="font-mono text-[11px] tabular-nums opacity-70">
+                  {String(item.stageNumber).padStart(2, '0')}
+                </span>
                 <MathText text={getTheoremTabLabel(item.id, item.shortTitle)} />
               </button>
             );
@@ -68,27 +74,71 @@ export function ConceptPage({
         </div>
       )}
 
-      {/* Single Central Concept Header */}
-      <header className="space-y-4 max-w-4xl">
+      {/* Single Central Concept Header + Friendly Explanation */}
+      <header className="space-y-5 max-w-4xl">
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-          <span>{theorem.sectionTitle}</span>
+          <span>{trackLabel}</span>
           <span aria-hidden="true">·</span>
           <span className="tabular-nums">
-            {String(theorem.index).padStart(2, '0')} / {totalCount}
+            Stage {theorem.stageNumber} of {siblings.length}
           </span>
+          {theorem.buildsOnId && theorem.buildsOnLabel && (
+            <>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => onNavigate(theorem.buildsOnId!)}
+                className="text-blue-700 hover:underline underline-offset-4 cursor-pointer"
+              >
+                Builds on {theorem.buildsOnLabel}
+              </button>
+            </>
+          )}
         </div>
 
-        <h1 className="font-[var(--font-display)] text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
-          {theorem.name}
-        </h1>
+        <div className="space-y-1.5">
+          <h1 className="font-[var(--font-display)] text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
+            {theorem.name}
+          </h1>
+          <p className="text-sm text-slate-500">{theorem.stageTitle}</p>
+        </div>
 
         <div className="bg-white border border-slate-200 rounded-xl px-5 py-4">
           <MathTex math={guide.statementLatex} display className="text-slate-900" />
         </div>
 
-        <p className="text-base text-slate-700 leading-relaxed max-w-[70ch]">
-          <MathText text={guide.plainSummary} />
-        </p>
+        {pedagogy && (
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <h2 className="text-xs font-semibold text-slate-500">The idea in plain words</h2>
+              <p className="text-base text-slate-700 leading-relaxed max-w-[70ch]">
+                <MathText text={pedagogy.everydayIdea} />
+              </p>
+            </div>
+
+            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl px-5 py-4 space-y-2.5">
+              <h2 className="text-xs font-semibold text-slate-500">Reading the formula</h2>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                {pedagogy.symbols.map((sym) => (
+                  <div key={sym.symbol} className="flex items-baseline gap-2.5">
+                    <dt className="font-medium text-blue-800 shrink-0 min-w-[3.2rem]">
+                      <MathTex math={sym.symbol} />
+                    </dt>
+                    <dd className="text-slate-600 leading-snug">
+                      <MathText text={sym.meaning} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        )}
+
+        {!pedagogy && (
+          <p className="text-base text-slate-700 leading-relaxed max-w-[70ch]">
+            <MathText text={guide.plainSummary} />
+          </p>
+        )}
       </header>
 
       {/* Live Interactive Sandbox */}
@@ -128,13 +178,33 @@ export function ConceptPage({
         </div>
 
         {tab === 'diagram' && (
-          <div className="space-y-6">
+          <div className="space-y-8">
             <InteractiveConceptDiagram
               key={theorem.id}
               ariaLabel={anatomy.ariaLabel}
               backdrop={anatomy.backdrop}
               hotspots={anatomy.hotspots}
             />
+
+            {pedagogy && (
+              <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+                <h2 className="text-sm font-semibold text-slate-900">
+                  <MathText text={pedagogy.example.title} />
+                </h2>
+                <ol className="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                  {pedagogy.example.steps.map((step, idx) => (
+                    <li key={idx} className="flex gap-3">
+                      <span className="font-mono text-xs tabular-nums text-slate-400 pt-0.5 shrink-0">
+                        0{idx + 1}.
+                      </span>
+                      <span>
+                        <MathText text={step} />
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
 
             <div className="pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4">
               {guide.invariantsLatex.map((inv, idx) => (

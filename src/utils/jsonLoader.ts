@@ -1,3 +1,4 @@
+import {getPathMeta, LEARNING_PATH} from '../data/learningPath';
 import {theoremGuides} from '../data/theoremGuides';
 import type {
   LoadedCurriculum,
@@ -50,7 +51,6 @@ export function repairTruncatedCurriculumJson(rawText: string): ParsedSpecResult
     }
     return {sections: parsed.sections, repaired: false};
   } catch (originalError) {
-    // Handle the known truncation in the attached topology JSON file cleanly
     if (trimmed.includes('"Mixing up Gall')) {
       const completed = `${trimmed}ai's identity alpha + beta = n with Konig's bipartite equality nu = tau."]}]}}`;
       const fixed = completed.replace(
@@ -75,6 +75,10 @@ export function repairTruncatedCurriculumJson(rawText: string): ParsedSpecResult
     throw new Error(`Unable to parse curriculum specification: ${message}`);
   }
 }
+
+const PATH_ORDER_INDEX = new Map<string, number>(
+  LEARNING_PATH.map((entry, idx) => [entry.id, idx]),
+);
 
 export async function loadCurriculum(
   fetchFn: typeof fetch = fetch,
@@ -112,22 +116,26 @@ export async function loadCurriculum(
     })),
   ];
 
-  const sections: SectionGroup[] = [];
-  const theorems: TheoremItem[] = [];
-  let runningIndex = 1;
+  const unsortedTheorems: TheoremItem[] = [];
 
   for (const entry of allRawSections) {
     const navGroup = sectionIdToNavGroup(entry.section.id);
-    const groupTheorems: TheoremItem[] = [];
 
     for (const raw of entry.section.theorems) {
       const guide = theoremGuides[raw.id];
-      if (!guide) {
-        continue;
-      }
-      const item: TheoremItem = {
+      if (!guide) continue;
+      const meta = getPathMeta(raw.id);
+      const track: 'graphs' | 'lattices' =
+        meta?.track ?? (navGroup === 'topology' || navGroup === 'matching' ? 'graphs' : 'lattices');
+
+      unsortedTheorems.push({
         id: raw.id,
-        index: runningIndex++,
+        index: 0,
+        track,
+        stageNumber: meta?.stageNumber ?? 1,
+        stageTitle: meta?.stageTitle ?? guide.shortTitle,
+        buildsOnId: meta?.buildsOnId,
+        buildsOnLabel: meta?.buildsOnLabel,
         name: raw.name,
         shortTitle: guide.shortTitle,
         sectionId: entry.section.id,
@@ -136,24 +144,41 @@ export async function loadCurriculum(
         navGroup,
         rawStatement: raw.statement,
         guide,
-      };
-      groupTheorems.push(item);
-      theorems.push(item);
-    }
-
-    if (groupTheorems.length > 0) {
-      sections.push({
-        id: entry.section.id,
-        title: entry.section.title,
-        navGroup,
-        sourceLabel: entry.sourceLabel,
-        theorems: groupTheorems,
       });
     }
   }
 
-  if (theorems.length === 0) {
+  if (unsortedTheorems.length === 0) {
     throw new Error('No theorems matched the curriculum specifications.');
+  }
+
+  // Sort strictly by canonical progressive learning path
+  const theorems = unsortedTheorems
+    .sort((a, b) => (PATH_ORDER_INDEX.get(a.id) ?? 999) - (PATH_ORDER_INDEX.get(b.id) ?? 999))
+    .map((item, idx) => ({...item, index: idx + 1}));
+
+  // Group cleanly into the 2 progressive tracks for the side nav and index
+  const graphTheorems = theorems.filter((t) => t.track === 'graphs');
+  const latticeTheorems = theorems.filter((t) => t.track === 'lattices');
+
+  const sections: SectionGroup[] = [];
+  if (graphTheorems.length > 0) {
+    sections.push({
+      id: 'track_graphs_matching',
+      title: 'Topology & Matching',
+      navGroup: 'topology',
+      sourceLabel: 'Track 01',
+      theorems: graphTheorems,
+    });
+  }
+  if (latticeTheorems.length > 0) {
+    sections.push({
+      id: 'track_lattice_geometry',
+      title: 'Lattice Geometry',
+      navGroup: 'geometry',
+      sourceLabel: 'Track 02',
+      theorems: latticeTheorems,
+    });
   }
 
   return {sections, theorems, recoveredWarnings};

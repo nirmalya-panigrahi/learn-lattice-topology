@@ -60,9 +60,11 @@ describe('Lemma & Lattice Integration Flows', () => {
 
     render(<App />);
 
-    // Hero landing shows the 2 areas and no top header bar
-    expect(await screen.findByRole('heading', {name: /Topology & Matching/i})).toBeInTheDocument();
-    expect(screen.getByRole('heading', {name: /Lattice Geometry/i})).toBeInTheDocument();
+    // Hero landing shows the 2 areas and the basic terms glossary
+    expect(await screen.findByRole('heading', {name: /^Topology & Matching$/i})).toBeInTheDocument();
+    expect(screen.getByRole('heading', {name: /^Lattice Geometry$/i})).toBeInTheDocument();
+    expect(screen.getByRole('heading', {name: /Before you start: basic terms/i})).toBeInTheDocument();
+    expect(screen.getByText(/Vertex, edge, and face/i)).toBeInTheDocument();
     expect(document.querySelector('header > div')).toBeNull();
 
     // Collapse and reopen side nav
@@ -70,9 +72,12 @@ describe('Lemma & Lattice Integration Flows', () => {
     expect(screen.queryByRole('complementary', {name: /Side navigation/i})).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', {name: /Open navigation/i}));
 
-    // Enter Topology area from hero button
-    await userEvent.click(screen.getByRole('button', {name: /Start Topology/i}));
+    // Enter Track 01 from hero button
+    await userEvent.click(screen.getByRole('button', {name: /Begin Track 01/i}));
     expect(await screen.findByText(/Euler Characteristic & Genus Defect/i)).toBeInTheDocument();
+    expect(screen.getByText(/The idea in plain words/i)).toBeInTheDocument();
+    expect(screen.getByText(/Reading the formula/i)).toBeInTheDocument();
+    expect(screen.getByText(/Quick check: why/i)).toBeInTheDocument();
 
     // Interact with clickable diagram hotspot & step forward
     await userEvent.click(screen.getByRole('button', {name: /Inspect Orientable handle/i}));
@@ -97,7 +102,7 @@ describe('Lemma & Lattice Integration Flows', () => {
 
     // Return to Hero landing via Overview button in side nav
     await userEvent.click(within(sideNav).getByRole('button', {name: /Overview/i}));
-    expect(await screen.findByRole('heading', {name: /Topology & Matching/i})).toBeInTheDocument();
+    expect(await screen.findByRole('heading', {name: /^Topology & Matching$/i})).toBeInTheDocument();
   });
 
   it('renders an explicit error state and allows retrying when curriculum loading fails', async () => {
@@ -122,7 +127,7 @@ describe('Lemma & Lattice Integration Flows', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', {name: /Retry loading/i}));
     await waitFor(() => {
-      expect(screen.getByRole('heading', {name: /Topology & Matching/i})).toBeInTheDocument();
+      expect(screen.getByRole('heading', {name: /^Topology & Matching$/i})).toBeInTheDocument();
     });
   });
 });

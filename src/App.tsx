@@ -45,7 +45,7 @@ export default function App() {
   const activeTheorem = data && activeIndex >= 0 ? data.theorems[activeIndex] : null;
   const siblings = useMemo(() => {
     if (!data || !activeTheorem) return [];
-    return data.theorems.filter((t) => t.navGroup === activeTheorem.navGroup);
+    return data.theorems.filter((t) => t.track === activeTheorem.track);
   }, [data, activeTheorem]);
 
   return (

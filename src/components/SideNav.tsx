@@ -33,19 +33,6 @@ export function SideNav({
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onCloseMobile]);
 
-  const areas = [
-    {
-      label: '01 · Topology & Matching',
-      groups: sections.filter((s) => s.navGroup === 'topology' || s.navGroup === 'matching'),
-    },
-    {
-      label: '02 · Lattice Geometry',
-      groups: sections.filter(
-        (s) => s.navGroup === 'packing' || s.navGroup === 'convexity' || s.navGroup === 'geometry',
-      ),
-    },
-  ];
-
   const handleSelect = (theoremId: string) => {
     onSelectTheorem(theoremId);
     if (window.innerWidth < 1024) {
@@ -62,7 +49,6 @@ export function SideNav({
 
   return (
     <>
-      {/* Minimal floating reopen toggle when collapsed */}
       {!open && (
         <button
           type="button"
@@ -75,7 +61,6 @@ export function SideNav({
         </button>
       )}
 
-      {/* Mobile backdrop overlay */}
       {open && (
         <div
           className="fixed inset-0 z-30 bg-slate-900/20 lg:hidden"
@@ -84,7 +69,6 @@ export function SideNav({
         />
       )}
 
-      {/* Collapsible left side nav */}
       {open && (
         <aside
           aria-label="Side navigation"
@@ -122,43 +106,39 @@ export function SideNav({
                   : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              Overview
+              Overview & basic terms
             </button>
 
-            {areas.map((area) => (
-              <div key={area.label} className="space-y-3">
+            {sections.map((section) => (
+              <div key={section.id} className="space-y-2">
                 <div className="px-3 text-xs font-semibold text-slate-500">
-                  {area.label}
+                  {section.sourceLabel} · {section.title}
                 </div>
-                {area.groups.map((section) => (
-                  <div key={section.id} className="space-y-1">
-                    <ul className="space-y-0.5">
-                      {section.theorems.map((item) => {
-                        const isActive = item.id === activeTheoremId;
-                        return (
-                          <li key={item.id}>
-                            <button
-                              type="button"
-                              onClick={() => handleSelect(item.id)}
-                              className={`w-full text-left px-3 py-1.5 rounded-lg text-[13px] transition-colors flex items-baseline gap-2.5 cursor-pointer ${
-                                isActive
-                                  ? 'bg-blue-50 text-blue-800 font-semibold'
-                                  : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
-                              }`}
-                            >
-                              <span className="font-mono text-[11px] tabular-nums text-slate-400 shrink-0">
-                                {String(item.index).padStart(2, '0')}
-                              </span>
-                              <span className="leading-snug truncate">
-                                <MathText text={getTheoremTabLabel(item.id, item.shortTitle)} />
-                              </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
+                <ul className="space-y-0.5">
+                  {section.theorems.map((item) => {
+                    const isActive = item.id === activeTheoremId;
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onClick={() => handleSelect(item.id)}
+                          className={`w-full text-left px-3 py-1.5 rounded-lg text-[13px] transition-colors flex items-baseline gap-2.5 cursor-pointer ${
+                            isActive
+                              ? 'bg-blue-50 text-blue-800 font-semibold'
+                              : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                          }`}
+                        >
+                          <span className="font-mono text-[11px] tabular-nums text-slate-400 shrink-0">
+                            {String(item.stageNumber).padStart(2, '0')}
+                          </span>
+                          <span className="leading-snug truncate">
+                            <MathText text={getTheoremTabLabel(item.id, item.shortTitle)} />
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             ))}
           </nav>

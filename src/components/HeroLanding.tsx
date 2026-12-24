@@ -1,4 +1,5 @@
 import {ArrowRight} from 'lucide-react';
+import {BASIC_TERMS_BY_TRACK} from '../data/learningPath';
 import {getTheoremTabLabel} from '../data/mathTabLabels';
 import type {TheoremItem} from '../types/curriculum';
 import {MathTex, MathText} from './MathTex';
@@ -20,7 +21,7 @@ function TopologyGraphic() {
     {x: 212, y: 142},
   ];
   return (
-    <svg viewBox="0 0 280 184" className="w-full h-44" aria-hidden="true">
+    <svg viewBox="0 0 280 184" className="w-full h-40" aria-hidden="true">
       {left.map((l, i) =>
         right.map((r, j) => {
           const isWitness = (i === 0 && j === 0) || (i === 1 && j === 1) || (i === 2 && j === 2);
@@ -54,7 +55,7 @@ function LatticeGraphic() {
   const cols = [40, 80, 120, 160, 200, 240];
   const rows = [32, 72, 112, 152];
   return (
-    <svg viewBox="0 0 280 184" className="w-full h-44" aria-hidden="true">
+    <svg viewBox="0 0 280 184" className="w-full h-40" aria-hidden="true">
       {cols.map((x) => (
         <line key={`v-${x}`} x1={x} y1={16} x2={x} y2={168} stroke="#E2E8F0" strokeWidth="1" />
       ))}
@@ -98,47 +99,48 @@ function LatticeGraphic() {
 }
 
 export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
-  const topoTheorems = theorems.filter((t) => t.navGroup === 'topology' || t.navGroup === 'matching');
-  const latticeTheorems = theorems.filter(
-    (t) => t.navGroup === 'packing' || t.navGroup === 'convexity' || t.navGroup === 'geometry',
-  );
+  const graphTheorems = theorems.filter((t) => t.track === 'graphs');
+  const latticeTheorems = theorems.filter((t) => t.track === 'lattices');
 
   const areas = [
     {
       id: 'area-topo',
-      index: '01',
+      index: 'Track 01',
       title: 'Topology & Matching',
-      count: topoTheorems.length,
+      summary: 'Start with flat graphs, see why some cannot avoid crossings, then pair two sets without bottlenecks.',
+      count: graphTheorems.length,
       formula: 'V - E + F = 2 - 2g \\qquad \\nu(G) = \\tau(G)',
       graphic: <TopologyGraphic />,
-      items: topoTheorems,
-      ctaLabel: 'Start Topology',
-      firstId: topoTheorems[0]?.id ?? 'euler_genus_defect',
+      items: graphTheorems,
+      ctaLabel: 'Begin Track 01',
+      firstId: graphTheorems[0]?.id ?? 'euler_genus_defect',
     },
     {
       id: 'area-lattice',
-      index: '02',
+      index: 'Track 02',
       title: 'Lattice Geometry',
+      summary: 'Start with grid moves and short bases, move to fractions and area counts, and finish with optimal packing.',
       count: latticeTheorems.length,
       formula: '\\operatorname{vol}(K) \\ge 2^n \\det(\\Lambda)',
       graphic: <LatticeGraphic />,
       items: latticeTheorems,
-      ctaLabel: 'Start Lattice Geometry',
-      firstId: latticeTheorems[0]?.id ?? 'blichfeldt_translation',
+      ctaLabel: 'Begin Track 02',
+      firstId: latticeTheorems[0]?.id ?? 'sl_n_z_equivalence',
     },
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
       <header className="max-w-2xl space-y-3">
         <h1 className="font-[var(--font-display)] text-3xl sm:text-5xl font-semibold tracking-tight text-slate-900 leading-tight">
           Lemma & Lattice
         </h1>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-          Two visual tracks for IMO & INMO proof intuition — one central concept per page.
+          Two step-by-step visual tracks for IMO & INMO math. Read the basic terms below, then follow either path in order—one central idea per page.
         </p>
       </header>
 
+      {/* Two Main Curriculum Tracks in Progressive Order */}
       <section
         aria-label="Curriculum areas"
         className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
@@ -159,26 +161,40 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
                     {area.title}
                   </h2>
                   <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">
-                    {area.index} · {area.count} concepts
+                    {area.index} · {area.count} steps
                   </span>
                 </div>
+
+                <p className="text-sm text-slate-600 leading-relaxed">{area.summary}</p>
 
                 <div className="py-2.5 px-3 bg-slate-50 rounded-lg text-slate-900">
                   <MathTex math={area.formula} display />
                 </div>
 
-                <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+                {/* Numbered progression roadmap */}
+                <ol className="divide-y divide-slate-100 border-t border-slate-100">
                   {area.items.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => onSelectTheorem(item.id)}
-                      className="text-xs text-slate-600 hover:text-blue-700 underline-offset-4 hover:underline transition-colors cursor-pointer"
-                    >
-                      <MathText text={getTheoremTabLabel(item.id, item.shortTitle)} />
-                    </button>
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => onSelectTheorem(item.id)}
+                        className="w-full py-2 text-left flex items-baseline justify-between gap-3 group cursor-pointer"
+                      >
+                        <span className="flex items-baseline gap-2.5 min-w-0">
+                          <span className="font-mono text-[11px] tabular-nums text-slate-400 shrink-0">
+                            {String(item.stageNumber).padStart(2, '0')}
+                          </span>
+                          <span className="text-xs font-medium text-slate-800 group-hover:text-blue-700 transition-colors truncate">
+                            <MathText text={getTheoremTabLabel(item.id, item.shortTitle)} />
+                          </span>
+                        </span>
+                        <span className="text-xs text-slate-500 truncate hidden sm:inline">
+                          {item.stageTitle}
+                        </span>
+                      </button>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
 
               <button
@@ -192,6 +208,44 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
             </div>
           </div>
         ))}
+      </section>
+
+      {/* Friendly Foundational Terms Glossary */}
+      <section aria-label="Basic terms explained" className="space-y-6 pt-4 border-t border-slate-200">
+        <div className="max-w-2xl space-y-1.5">
+          <h2 className="font-[var(--font-display)] text-2xl font-semibold text-slate-900">
+            Before you start: basic terms
+          </h2>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            New to Olympiad notation? Here is what the core symbols and words mean in plain English.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+          {BASIC_TERMS_BY_TRACK.map((group) => (
+            <div key={group.id} className="space-y-3">
+              <div className="space-y-0.5">
+                <h3 className="text-sm font-semibold text-slate-900">{group.title}</h3>
+                <p className="text-xs text-slate-500">{group.subtitle}</p>
+              </div>
+              <dl className="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+                {group.terms.map((item) => (
+                  <div key={item.term} className="py-3.5 space-y-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <dt className="text-sm font-semibold text-slate-900">{item.term}</dt>
+                      <span className="text-xs font-medium text-blue-800">
+                        <MathTex math={item.symbol} />
+                      </span>
+                    </div>
+                    <dd className="text-sm text-slate-600 leading-relaxed">
+                      <MathText text={item.explanation} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );
