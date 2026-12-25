@@ -17,7 +17,7 @@ export function MinkowskiFormsViz() {
   const [lockProd, setLockProd] = useState<boolean>(true);
   const [freeC2, setFreeC2] = useState<number>(1.2);
 
-  // L1 = x - skew*y, L2 = y  => |det(L)| = 1
+  // L1 = x - skew*y, L2 = 0.25x + y  => |det(L)| = |1 + 0.25*skew|
   const a = 1;
   const b = -skew;
   const c = 0.25;

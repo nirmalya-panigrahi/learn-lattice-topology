@@ -52,10 +52,10 @@ export function repairTruncatedCurriculumJson(rawText: string): ParsedSpecResult
     return {sections: parsed.sections, repaired: false};
   } catch (originalError) {
     if (trimmed.includes('"Mixing up Gall')) {
-      const completed = `${trimmed}ai's identity alpha + beta = n with Konig's bipartite equality nu = tau."]}]}}`;
+      const completed = `${trimmed}ai's identities (alpha + tau = n, nu + beta = n) with Konig's bipartite equality nu = tau."]}]}}`;
       const fixed = completed.replace(
-        '"Mixing up Gallai\'s identity alpha + beta = n with Konig\'s bipartite equality nu = tau."]}]}}',
-        '"Mixing up Gallai\'s identity alpha + beta = n with Konig\'s bipartite equality nu = tau."]}]}]}',
+        '"Mixing up Gallai\'s identities (alpha + tau = n, nu + beta = n) with Konig\'s bipartite equality nu = tau."]}]}}',
+        '"Mixing up Gallai\'s identities (alpha + tau = n, nu + beta = n) with Konig\'s bipartite equality nu = tau."]}]}]}',
       );
       try {
         const parsed = JSON.parse(fixed) as {sections?: RawSectionRecord[]};

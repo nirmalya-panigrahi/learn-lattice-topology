@@ -205,7 +205,7 @@ export function BlichfeldtViz() {
             <span className="w-3 h-3 bg-amber-100 border border-amber-700 inline-block" /> Fundamental cell <MathTex math="F" />
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-700 inline-block" /> Collision (<MathTex math="x - y \in \Lambda" />)
+            <span className="w-2.5 h-2.5 rounded-full bg-red-700 inline-block" /> Collision (<MathTex math="x - y \in \Lambda \setminus \{0\}" />)
           </span>
         </>
       }
@@ -216,7 +216,7 @@ export function BlichfeldtViz() {
           label: 'Hypothesis check',
           math: guaranteed
             ? '\\operatorname{vol}(S) > \\det(\\Lambda) \\text{ (collision)}'
-            : '\\operatorname{vol}(S) \\le \\det(\\Lambda) \\text{ (safe?)}',
+            : '\\operatorname{vol}(S) \\le \\det(\\Lambda) \\text{ (not guaranteed)}',
           tone: guaranteed ? 'good' : 'warn',
         },
       ]}

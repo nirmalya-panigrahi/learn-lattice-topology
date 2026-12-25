@@ -149,8 +149,7 @@ export function KonigGallaiViz() {
         ]}
       />
       <p className="text-xs text-slate-500 leading-relaxed">
-        Compare <MathTex math="C_4" /> (bipartite: <MathTex math="\nu = \tau = 2" />) with{' '}
-        <MathTex math="C_4 + \text{chord}" /> (breaks bipartiteness: <MathTex math="\nu = 2 < \tau = 3" />).
+        On <MathTex math="C_4 + \text{chord}" />, bipartiteness breaks yet <MathTex math="\nu = \tau = 2" /> happens to hold; compare with <MathTex math="C_5" /> (<MathTex math="\nu = 2 < \tau = 3" />) and <MathTex math="K_3" /> (<MathTex math="\nu = 1 < \tau = 2" />).
       </p>
     </>
   );
@@ -183,7 +182,7 @@ export function KonigGallaiViz() {
         },
         {
           label: 'König check',
-          math: `\\nu = ${stats.nu},\\; \\tau = ${stats.tau} \\;${konigHolds ? '\\text{ (equal)}' : '\\text{ (gap ' + (stats.tau - stats.nu) + ')'}`,
+          math: `\\nu = ${stats.nu},\\; \\tau = ${stats.tau} \\;${konigHolds ? '\\text{ (equal)}' : '\\text{ (gap ' + (stats.tau - stats.nu) + ')}'}`,
           tone: konigHolds ? 'good' : 'bad',
         },
         {label: 'Gallai (α + τ)', math: `${stats.alpha} + ${stats.tau} = ${stats.n}`, tone: 'good'},

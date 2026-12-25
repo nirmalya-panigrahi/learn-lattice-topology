@@ -23,12 +23,12 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
       {symbol: 'E', meaning: 'Number of lines (edges)'},
       {symbol: 'F', meaning: 'Number of flat regions, including the outside'},
       {symbol: 'g', meaning: 'Number of doughnut handles ($0$ = flat plane, $1$ = torus)'},
-      {symbol: 'r', meaning: 'Length of the shortest closed loop (girth, always $\\ge 3$)'},
+      {symbol: 'r', meaning: 'Length of the shortest closed loop (girth $\\ge 3$; requires a cycle)'},
     ],
     example: {
       title: 'Quick check: why $K_{3,3}$ cannot be drawn flat',
       steps: [
-        'Count vertices and edges: $K_{3,3}$ has $V = 6$ dots and $E = 9$ edges.',
+        'Check hypotheses first: $K_{3,3}$ is simple, connected, has $V = 6$ dots, $E = 9$ edges, and contains cycles.',
         'If you carelessly plug into $E \\le 3V - 6$, you get $9 \\le 12$, which gives no warning.',
         'Notice $K_{3,3}$ is bipartite, so it has no triangles! Its shortest loop has length $r = 4$.',
         'Plug $r = 4, g = 0$ into the formula: $E \\le \\frac{4}{4 - 2}(6 - 2) = 2 \\times 4 = 8$. Since $9 > 8$, a flat drawing is impossible.',
@@ -38,7 +38,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
 
   kuratowski_obstructions: {
     everydayIdea:
-      'Imagine trying to untangle a knot of strings on a table without cutting them. Remarkably, if a graph truly cannot lie flat, it is never because of some huge new shape—buried inside it is always one of just two stubborn skeletons: $K_5$ (every pair of $5$ dots connected) or $K_{3,3}$ (three houses each wired to three utilities).',
+      'Imagine trying to untangle a knot of strings on a table without cutting them. Remarkably, if a graph truly cannot lie flat, it is never because of some huge new shape—buried inside it is always one of just two stubborn skeletons: $K_5$ or $K_{3,3}$. Proving those two force non-planarity is easy (Euler’s rule); the deeper converse that no other minimal obstruction exists is a cited theorem (Kuratowski / Wagner), not proved here.',
     symbols: [
       {symbol: 'K_5', meaning: '$5$ dots with all $10$ possible edges between them'},
       {symbol: 'K_{3,3}', meaning: 'Two groups of $3$ dots with all $9$ edges crossing between groups'},
@@ -66,12 +66,12 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
       {symbol: '\\mathbb{E}[\\cdot]', meaning: 'Average (expected) value over all random coin flips'},
     ],
     example: {
-      title: 'Comparing Euler vs. the Crossing Lemma on $K_{12}$',
+      title: 'Comparing Euler vs. the Crossing Lemma on $K_{12}$ and $K_{20}$',
       steps: [
-        'For $K_{12}$, we have $V = 12$ and $E = \\binom{12}{2} = 66$.',
-        'Check the threshold: $4V = 48$. Since $66 \\ge 48$, the Crossing Lemma safely applies!',
-        'Weak Euler bound: $\\operatorname{cr}(K_{12}) \\ge 66 - (36 - 6) = 36$.',
-        'Crossing Lemma bound: $\\operatorname{cr}(K_{12}) \\ge \\frac{66^3}{64 \\times 12^2} = \\frac{287496}{9216} \\approx 31.2$ (and grows like $V^4$ for larger $K_V$, beating Euler’s $V^2$ dramatically!).',
+        'On $K_{12}$ ($V = 12, E = 66$), $E \\ge 4V = 48$ holds, yet the lemma gives $\\frac{66^3}{64 \\cdot 12^2} \\approx 31.2$, which is **weaker** than Euler’s $66 - 30 = 36$!',
+        'Because the lemma grows like $E^3/V^2 \\sim V^4$ while Euler grows like $V^2$, the lemma overtakes Euler on $K_V$ once $V \\ge 15$.',
+        'Take $K_{20}$ ($V = 20, E = \\binom{20}{2} = 190$): clearly $E = 190 \\ge 4V = 80$.',
+        'Euler gives only $\\operatorname{cr}(K_{20}) \\ge 190 - 54 = 136$, whereas the Crossing Lemma gives $\\frac{190^3}{64 \\cdot 20^2} \\approx 267.9$ — nearly double!',
       ],
     },
   },
@@ -111,7 +111,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
         'On $C_4$ ($4$ corners, bipartite): take $2$ opposite edges as a matching ($\\nu = 2$). Take $2$ opposite corners to touch all $4$ edges ($\\tau = 2$). Exact tie!',
         'On $C_5$ ($5$ corners, odd cycle): at most $2$ edges fit without sharing a corner ($\\nu = 2$).',
         'Any $2$ corners touch at most $4$ edges of $C_5$, leaving $1$ edge unwatched—so you need $\\tau = 3$ corners.',
-        'Meanwhile Gallai’s rules still hold on $C_5$: $\\alpha + \\tau = 2 + 3 = 5$ and $\\nu + \\beta = 2 + 3 = 5$.',
+        'Meanwhile Gallai’s identities still hold on $C_5$: $\\alpha + \\tau = 2 + 3 = 5$ (true for all graphs) and $\\nu + \\beta = 2 + 3 = 5$ (true whenever no vertex is isolated).',
       ],
     },
   },
@@ -167,9 +167,9 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
     example: {
       title: 'Checking neighbors $\\frac{1}{3}$ and $\\frac{1}{2}$ in $F_4$',
       steps: [
-        'Write them as lattice vectors: $v_1 = (3, 1)$ and $v_2 = (2, 1)$. Both are visible since $\\gcd = 1$.',
-        'Check the determinant: $1 \\cdot 3 - 1 \\cdot 2 = 1$. The parallelogram between them has exact area $1$!',
-        'Add the vectors: $v_1 + v_2 = (5, 2)$, which matches the mediant $\\frac{1 + 1}{3 + 2} = \\frac{2}{5}$—the first fraction to appear between them when you go up to $F_5$.',
+        'Write them as lattice vectors: $v_1 = (3, 1)$ and $v_2 = (2, 1)$. Both are visible since $\\gcd = 1$, and triangle $\\triangle(O, v_1, v_2)$ contains no other grid dots.',
+        'Reflecting $\\triangle(O, v_1, v_2)$ across the midpoint $\\frac{v_1 + v_2}{2}$ via $p \\mapsto v_1 + v_2 - p$ shows the entire parallelogram is empty too—so $\\{v_1, v_2\\}$ generates $\\mathbb{Z}^2$ and $1 \\cdot 3 - 1 \\cdot 2 = 1$!',
+        'Add the vectors: $v_1 + v_2 = (5, 2)$, which matches the mediant $\\frac{1 + 1}{3 + 2} = \\frac{2}{5}$—the first fraction to appear between them in $F_5$.',
       ],
     },
   },
@@ -200,7 +200,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
       {symbol: 'A', meaning: 'Exact geometric area of the 2D polygon'},
       {symbol: 'i', meaning: 'Number of grid dots strictly inside the polygon'},
       {symbol: 'b', meaning: 'Number of grid dots sitting on the border edges'},
-      {symbol: 'T_k', meaning: 'Reeve tetrahedron of height $k$ with only $4$ grid points total'},
+      {symbol: 'T_k', meaning: 'Reeve tetrahedron of height $k \\ge 1$ with only $4$ grid points total'},
     ],
     example: {
       title: 'Counting a $3 \\times 3$ square vs. a tall 3D Reeve tetrahedron',
@@ -220,7 +220,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
       {symbol: 'S', meaning: 'Any shape or collection of points (does not need to be connected or round)'},
       {symbol: '\\operatorname{vol}(S)', meaning: 'Total area (in 2D) or volume (in 3D) of $S$'},
       {symbol: 'S_v', meaning: 'The piece of $S$ inside grid cell $v + F$, slid back into the origin cell $F$'},
-      {symbol: 'x - y \\in \\Lambda', meaning: 'Difference between two distinct points of $S$ is a nonzero grid vector'},
+      {symbol: 'x - y \\in \\Lambda \\setminus \\{0\\}', meaning: 'Difference between two distinct points of $S$ is a nonzero grid vector'},
     ],
     example: {
       title: 'A disk on the square grid $\\mathbb{Z}^2$',
@@ -247,7 +247,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
         'On $\\mathbb{Z}^2$, the threshold is $2^2 \\cdot 1 = 4$.',
         'The closed square $[-1, 1]^2$ has area $4$ and safely catches $8$ nonzero grid dots like $(1, 0)$ and $(1, 1)$ on its border.',
         'Drop the border to get the open square $(-1, 1)^2$: area is still $4$, yet ZERO nonzero grid dots sit inside!',
-        'That is why closed boundary (compactness) matters right at exact equality.',
+        'That is why compactness (closed & bounded) matters right at exact equality, where a sequence limit pulls a nonzero grid point into $K$.',
       ],
     },
   },
@@ -262,30 +262,30 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
       {symbol: '\\prod c_i', meaning: 'Product $c_1 \\cdot c_2 \\cdots c_n$ of all the bounds'},
     ],
     example: {
-      title: 'Approximating $\\sqrt{2}$ with a small denominator',
+      title: 'Approximating $\\sqrt{2}$ with strict $|\\sqrt{2}\\,x - y| < \\frac{1}{10}$ and $x \\ne 0$',
       steps: [
         'Set $L_1(x, y) = \\sqrt{2}\\,x - y$ and $L_2(x, y) = x$. Check $|\\det(L)| = 1$.',
-        'Demand $|L_1| \\le \\frac{1}{10}$ (very close!) and $|L_2| \\le 10$ (small denominator).',
-        'Product is $c_1 c_2 = \\frac{1}{10} \\times 10 = 1 = |\\det(L)|$.',
-        'Minkowski guarantees a nonzero integer pair—in fact $(x, y) = (5, 7)$ gives $|5\\sqrt{2} - 7| \\approx 0.071 \\le 0.1$!',
+        'Pick $c_1 = \\frac{1}{10.5}$ and $c_2 = 10.5$ so $c_1 c_2 = 1 = |\\det(L)|$ still holds.',
+        'Minkowski yields $(x, y) \\in \\mathbb{Z}^2 \\setminus \\{(0,0)\\}$ with $|x| \\le 10.5 \\implies |x| \\le 10$ (since $x \\in \\mathbb{Z}$) and $|\\sqrt{2}\\,x - y| \\le \\frac{1}{10.5} < \\frac{1}{10}$.',
+        'Could $x = 0$? If $x = 0$, then $|y| < \\frac{1}{10}$ forces $y = 0$, contradicting $(x, y) \\ne (0, 0)$! Indeed $(x, y) = (5, 7)$ gives $|5\\sqrt{2} - 7| \\approx 0.071 < 0.1$.',
       ],
     },
   },
 
   thue_lattice_packing: {
     everydayIdea:
-      'Arrange identical coins on a table in neat square rows, and each coin touches $4$ neighbors with lots of diamond-shaped gaps left over. Slide every second row halfway across to form a honeycomb (angle $60^\\circ$), and each coin touches $6$ neighbors—filling over $90\\%$ of the entire table!',
+      'Arrange identical coins on a table in neat square rows, and each coin touches $4$ neighbors with lots of gaps left over. Slide every second row halfway across to form a honeycomb (angle $60^\\circ$), and each coin touches $6$ neighbors—filling over $90\\%$ of the table! Our proof covers **lattice** packings only; the stronger fact that no irregular (non-lattice) arrangement beats it is Thue’s theorem (completed by Fejes Tóth, 1940), cited here without proof.',
     symbols: [
       {symbol: '\\delta', meaning: 'Fraction of the plane covered by disks (between $0$ and $1$)'},
-      {symbol: '\\theta', meaning: 'Angle between the two equal starter arrows of the packing grid'},
+      {symbol: '\\varphi', meaning: 'Angle between the Gauss-reduced basis arrows of the lattice'},
       {symbol: 'd_{\\min} = 2r', meaning: 'Closest safe spacing between two disk centers of radius $r$'},
     ],
     example: {
-      title: 'Square grid vs. hexagonal honeycomb',
+      title: 'Square grid vs. hexagonal honeycomb (lattice packings)',
       steps: [
-        'For any equal-length lattice with angle $\\theta \\in [60^\\circ, 120^\\circ]$, density is $\\delta = \\frac{\\pi}{4\\sin\\theta}$.',
-        'Square grid ($\\theta = 90^\\circ$): $\\sin 90^\\circ = 1$, so $\\delta = \\frac{\\pi}{4} \\approx 78.5\\%$.',
-        'Hexagonal grid ($\\theta = 60^\\circ$): $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, so $\\delta = \\frac{\\pi}{2\\sqrt{3}} \\approx 90.7\\%$—about $12\\%$ more efficient!',
+        'For any Gauss-reduced lattice basis with $\\|v_2\\| \\ge \\|v_1\\| \\ge 2r$ and $\\varphi \\in [60^\\circ, 120^\\circ]$, density is $\\delta = \\frac{\\pi r^2}{\\|v_1\\|\\|v_2\\|\\sin\\varphi} \\le \\frac{\\pi}{4\\sin\\varphi}$.',
+        'Square grid ($\\varphi = 90^\\circ$, equal lengths $2r$): $\\sin 90^\\circ = 1$, so $\\delta = \\frac{\\pi}{4} \\approx 78.5\\%$.',
+        'Hexagonal grid ($\\varphi = 60^\\circ$, equal lengths $2r$): $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, so $\\delta = \\frac{\\pi}{2\\sqrt{3}} \\approx 90.7\\%$—the optimum for all lattice packings (and, by Thue/Fejes Tóth, for all disk packings).',
       ],
     },
   },

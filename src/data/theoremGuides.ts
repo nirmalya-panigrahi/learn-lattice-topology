@@ -6,9 +6,9 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Euler & Genus',
     navGroup: 'topology',
     statementLatex:
-      'V - E + F = 2 - 2g \\qquad\\Longrightarrow\\qquad E \\le \\frac{r}{r - 2}\\bigl(V - 2 + 2g\\bigr)',
+      'V - E + F = 2 - 2g \\qquad\\Longrightarrow\\qquad E \\le \\frac{r}{r - 2}\\bigl(V - 2 + 2g\\bigr) \\quad (\\text{connected, simple, with cycle of girth } r \\ge 3)',
     plainSummary:
-      'On any orientable surface with $g$ handles, the alternating count of vertices, edges, and faces is fixed by $g$. Combining that count with minimum face length gives a sharp ceiling on how many edges a graph can have.',
+      'For a connected cellular embedding on a closed orientable surface with $g$ handles, the alternating count $V - E + F$ is fixed at $2 - 2g$. If the graph is also simple and contains at least one cycle (so finite girth $r \\ge 3$ exists, forcing $V \\ge 3$), combining that identity with minimum face length gives a sharp ceiling on $E$.',
     conceptBreakdown: [
       {
         term: 'Cellular embedding',
@@ -23,20 +23,20 @@ export const theoremGuides: Record<string, TheoremGuide> = {
           'The number of handles attached to a sphere. Each extra handle lets non-planar edges pass over one another without crossing, reducing $\\chi = V - E + F$ by $2$.',
       },
       {
-        term: 'Girth $r \\ge 3$',
+        term: 'Girth $r \\ge 3$ (requires a cycle)',
         latex: '\\sum_{f \\in F} \\deg(f) = 2E \\ge rF',
         explanation:
-          'The length of the shortest cycle in the graph. Because each face boundary contains at least $r$ edges (and every edge borders two face sides), we immediately get $F \\le \\frac{2E}{r}$.',
+          'The length of the shortest cycle in the graph. Because the graph is simple, connected, and contains a cycle, every face boundary walk contains a cycle of length at least $r$ (trees have no cycle and satisfy $F = 1, E = V - 1$ directly). Since every edge borders two face sides, $F \\le \\frac{2E}{r}$.',
       },
     ],
     proofSteps: [
       {
         title: 'Start with the Euler relation',
-        body: 'For a connected cellular embedding on a surface of genus $g$, we have $V - E + F = 2 - 2g$.',
+        body: 'For a connected cellular embedding on a closed orientable surface of genus $g \\ge 0$, we have $V - E + F = 2 - 2g$.',
       },
       {
         title: 'Double-count edge–face incidences',
-        body: 'Every edge contributes $2$ to the sum of face boundary lengths, so $2E = \\sum_f \\deg(f) \\ge rF$, which rearranges to $F \\le \\frac{2E}{r}$.',
+        body: 'Assuming $G$ is simple and contains at least one cycle of finite girth $r \\ge 3$, every face boundary has length $\\deg(f) \\ge r$. Every edge contributes $2$ to the sum of face boundary lengths, so $2E = \\sum_f \\deg(f) \\ge rF$, i.e., $F \\le \\frac{2E}{r}$.',
       },
       {
         title: 'Eliminate $F$',
@@ -71,6 +71,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     ],
     pitfallsLatex: [
       'Treating a plane drawing with crossings as a valid cellular embedding and counting visual regions as $F$.',
+      'Applying $E \\le \\frac{r}{r-2}(V - 2 + 2g)$ to disconnected graphs, multigraphs, or acyclic graphs (trees) that have no cycle.',
       'Using $V - E + F = 2$ on non-orientable surfaces (like the projective plane $\\mathbb{R}P^2$, where $\\chi = 1$).',
     ],
   },
@@ -110,7 +111,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
       {
         title: 'Apply Euler’s inequality to $G_p$ and take expectations',
-        body: 'Since $\\operatorname{cr}(G_p) \\ge E_p - 3V_p + 6 > E_p - 3V_p$, linearity of expectation gives $p^4 \\operatorname{cr}(G) \\ge p^2 E - 3pV$.',
+        body: 'For $V_p \\ge 3$, Euler gives $\\operatorname{cr}(G_p) \\ge E_p - 3V_p + 6 > E_p - 3V_p$; and for $V_p \\in \\{0, 1, 2\\}$, the weaker inequality $\\operatorname{cr}(G_p) \\ge E_p - 3V_p$ still holds trivially ($0 \\ge 0$, $0 \\ge -3$, and $E_p - 6 \\le -5 < 0$). Taking expectations gives $p^4 \\operatorname{cr}(G) \\ge p^2 E - 3pV$.',
       },
       {
         title: 'Plug in $p = 4V/E$',
@@ -118,7 +119,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
     ],
     invariantsLatex: [
-      'Subsampled inequality $\\mathbb{E}[E_p - \\operatorname{cr}(G_p)] \\le \\mathbb{E}[3V_p - 6]$',
+      'Subsampled inequality $\\mathbb{E}[\\operatorname{cr}(G_p)] \\ge \\mathbb{E}[E_p - 3V_p]$',
       'Linear Euler lower bound $\\operatorname{cr}(G) \\ge E - 3V + 6$',
       'Density threshold $\\frac{E}{V} \\ge 4$',
     ],
@@ -129,14 +130,14 @@ export const theoremGuides: Record<string, TheoremGuide> = {
           'Below $E = 4V$, the choice $p = 4V/E > 1$ is invalid. Graphs can even be planar ($\\operatorname{cr}(G) = 0$) when $E \\le 3V - 6$.',
       },
       {
-        label: 'Isolated vertices',
+        label: 'Where Euler still wins ($K_{12}$ vs. $K_{20}$)',
         detail:
-          'Adding isolated vertices inflates $V$ in $\\frac{E^3}{64V^2}$ without changing $\\operatorname{cr}(G)$. Always strip isolated vertices before applying the lemma.',
+          'Even when $E \\ge 4V$, the constant $\\frac{1}{64}$ means the lemma lags Euler on small dense graphs: on $K_{12}$ ($V=12, E=66$), $\\frac{66^3}{64\\cdot 144} \\approx 31.2 < 36$ (Euler). For $K_V$ with $V \\ge 15$, the lemma wins — on $K_{20}$ ($V=20, E=190$), it yields $267.9$ vs. Euler’s $136$.',
       },
       {
-        label: 'Minimal counterexample ($K_5$)',
+        label: 'Minimal counterexample ($K_5$) & isolated vertices',
         detail:
-          'For $K_5$, $V = 5, E = 10$ ($E/V = 2 < 4$). Blindly plugging into $E^3/(64V^2)$ gives $1000/1600 = 0.625 < 1$, whereas Euler directly gives $\\operatorname{cr}(K_5) \\ge 10 - 9 = 1$.',
+          'On $K_5$ ($V=5, E=10, E/V=2 < 4$), blind plug-in gives $0.625 < 1$, while Euler gives $\\operatorname{cr}(K_5) \\ge 1$. Always strip isolated vertices first, because they inflate $V$ without changing $\\operatorname{cr}(G)$.',
       },
     ],
     useCasesLatex: [
@@ -179,28 +180,28 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     ],
     proofSteps: [
       {
-        title: 'Why $K_5$ and $K_{3,3}$ are forbidden',
-        body: 'Euler’s bounds prove neither fits in the plane: $K_5$ violates $E \\le 3V - 6$ ($10 > 9$) and bipartite $K_{3,3}$ violates $E \\le 2V - 4$ ($9 > 8$).',
+        title: 'Proved direction: why $K_5$ and $K_{3,3}$ force non-planarity',
+        body: 'Euler’s bounds prove neither core fits in the plane: $K_5$ violates $E \\le 3V - 6$ ($10 > 9$) and bipartite $K_{3,3}$ violates $E \\le 2V - 4$ ($9 > 8$).',
       },
       {
-        title: 'Why subdivisions preserve non-planarity',
-        body: 'Adding degree-$2$ vertices along edges leaves the underlying curves identical in $\\mathbb{R}^2$, so a non-planar core cannot magically become planar.',
+        title: 'Proved direction: subdivisions and minors preserve planarity',
+        body: 'Adding degree-$2$ vertices along edges leaves the drawn curves unchanged, and deleting/contracting edges in a planar drawing keeps it planar. Contrapositively, any graph containing a $K_5$ or $K_{3,3}$ subdivision or minor MUST be non-planar.',
       },
       {
-        title: 'Using contractions (Petersen example)',
-        body: 'The Petersen graph has $10$ vertices of degree $3$, so it contains no $K_5$ subdivision. Contracting its $5$ spoke edges immediately produces $K_5$, certifying non-planarity via Wagner’s theorem!',
+        title: 'Converse (cited theorem — not proved here)',
+        body: 'The deep converse — that every non-planar finite graph contains a $K_5$ or $K_{3,3}$ subdivision (Kuratowski, 1930), or equivalently a $K_5$ or $K_{3,3}$ minor (Wagner, 1937) — is cited without proof.',
       },
     ],
     invariantsLatex: [
       'Branch-vertex requirement: $\\deg(v) \\ge 3$ in $K_5$ ($\\deg = 4$) and $K_{3,3}$ ($\\deg = 3$)',
-      'Contraction preserves non-planarity: $H$ minor of $G$ and $G$ planar $\\implies H$ planar',
+      'Minors preserve planarity: $H$ minor of $G$ and $G$ planar $\\implies H$ planar (so $H$ non-planar $\\implies G$ non-planar)',
       'Jordan Curve Theorem separates inside/outside of every embedded cycle',
     ],
     limitsLatex: [
       {
-        label: 'Exact obstructions',
+        label: 'Edge-minimal obstructions',
         detail:
-          'Every planar graph stays planar if you stop just one edge short of $K_5$ or $K_{3,3}$ (deleting any single edge leaves a planar graph).',
+          '$K_5$ and $K_{3,3}$ are edge-minimal non-planar graphs: deleting any single edge from $K_5$ or from $K_{3,3}$ leaves a planar graph.',
       },
       {
         label: 'Disconnected graphs',
@@ -304,7 +305,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\underbrace{\\nu(G) = \\tau(G)}_{\\text{bipartite (König)}} \\qquad\\text{and}\\qquad \\underbrace{\\alpha(G) + \\tau(G) = n,\\quad \\nu(G) + \\beta(G) = n}_{\\text{Gallai (no isolated vertices)}}',
     plainSummary:
-      'In bipartite graphs, the maximum number of disjoint edges ($\\nu$) equals the minimum number of vertices touching every edge ($\\tau$). In ALL graphs without isolated vertices, Gallai’s identities pair $\\alpha$ with $\\tau$ and $\\nu$ with $\\beta$ to sum to $n$.',
+      'In bipartite graphs, the maximum number of disjoint edges ($\\nu$) equals the minimum number of vertices touching every edge ($\\tau$). In ALL finite graphs, $\\alpha(G) + \\tau(G) = n$; if there are no isolated vertices, $\\nu(G) + \\beta(G) = n$ also holds.',
     conceptBreakdown: [
       {
         term: 'Matching $\\nu(G)$ vs. Vertex Cover $\\tau(G)$',
@@ -316,13 +317,13 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Independence $\\alpha(G)$ & Edge Cover $\\beta(G)$',
         latex: '\\alpha(G) + \\tau(G) = n,\\quad \\nu(G) + \\beta(G) = n',
         explanation:
-          'The complement of a minimum vertex cover is a maximum independent set ($\\alpha + \\tau = n$). Taking a maximum matching plus one edge per unmatched vertex gives $\\nu + \\beta = n$.',
+          'The complement of a minimum vertex cover is a maximum independent set ($\\alpha + \\tau = n$ for all graphs). When no vertex is isolated, taking a maximum matching plus one edge per unmatched vertex gives $\\nu + \\beta = n$.',
       },
       {
         term: 'Odd-cycle obstruction',
         latex: 'C_3:\\; \\nu = 1,\\; \\tau = 2 \\;\\;(\\text{gap} = 1)',
         explanation:
-          'Note that the raw curriculum JSON wrote $\\nu + \\tau = n$ informally — check the live readout right here! On $K_3$ ($n = 3$), $\\nu + \\tau = 1 + 2 = 3$ happens to match, whereas on $C_4$ ($n = 4$), $\\nu = \\tau = 2$ gives $4$, and on $C_6$ ($n = 6$), $\\nu = \\tau = 3$. In general, $\\alpha + \\tau = n$ and $\\nu + \\beta = n$ always hold (and when $G$ is bipartite without isolated vertices, $\\nu = \\tau$ makes $\\alpha + \\beta = n$ hold too!).',
+          'Odd cycles break König’s equality ($\\nu < \\tau$), while Gallai’s identities $\\alpha + \\tau = n$ and $\\nu + \\beta = n$ continue to hold. Note that $\\alpha + \\beta = n$ holds for bipartite graphs without isolated vertices (since $\\nu = \\tau$), NOT for general graphs — e.g., $K_4$ has $\\alpha = 1, \\beta = 2$ ($1 + 2 = 3 \\ne 4$).',
       },
     ],
     proofSteps: [
@@ -353,12 +354,12 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Odd cycle gap',
         detail:
-          'On $C_5$ ($n = 5$): $\\nu = 2, \\tau = 3, \\alpha = 2, \\beta = 3$. Here $\\nu + \\beta = 5$ and $\\alpha + \\tau = 5$, while $\\alpha + \\beta = 5$, yet König’s $\\nu = \\tau$ fails by $1$.',
+          'On $C_5$ ($n = 5$): $\\nu = 2, \\tau = 3, \\alpha = 2, \\beta = 3$. Here $\\nu + \\beta = 5$ and $\\alpha + \\tau = 5$, yet König’s $\\nu = \\tau$ fails by $1$. (The coincidence $\\alpha + \\beta = 5$ does not generalize: on $K_4$, $\\alpha + \\beta = 1 + 2 = 3 \\ne 4$.)',
       },
       {
         label: 'Triangle $K_3$ counterexample',
         detail:
-          'For $K_3$ ($n = 3$): $\\nu = 1, \\tau = 2, \\alpha = 1, \\beta = 2$. Notice $\\alpha + \\beta = 3$ holds here, while König’s $\\nu = \\tau$ fails ($1 < 2$).',
+          'For $K_3$ ($n = 3$): $\\nu = 1, \\tau = 2, \\alpha = 1, \\beta = 2$. Both Gallai identities hold ($\\alpha + \\tau = 3$, $\\nu + \\beta = 3$), while König’s $\\nu = \\tau$ fails ($1 < 2$).',
       },
     ],
     useCasesLatex: [
@@ -376,7 +377,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Blichfeldt’s Theorem',
     navGroup: 'packing',
     statementLatex:
-      '\\operatorname{vol}(S) > \\det(\\Lambda) \\quad\\Longrightarrow\\quad \\exists\\, x \\ne y \\in S \\text{ with } x - y \\in \\Lambda',
+      '\\operatorname{vol}(S) > \\det(\\Lambda) \\quad\\Longrightarrow\\quad \\exists\\, x \\ne y \\in S \\text{ with } x - y \\in \\Lambda \\setminus \\{0\\}',
     plainSummary:
       'It is the continuous Pigeonhole Principle! If you slice a shape $S$ along the lattice grid and stack every tile into one fundamental box $F$, total area strictly larger than $\\operatorname{vol}(F)$ forces two points to land right on top of each other.',
     conceptBreakdown: [
@@ -450,15 +451,15 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Thue Packing',
     navGroup: 'packing',
     statementLatex:
-      '\\delta(\\text{disks in } \\mathbb{R}^2) \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069',
+      '\\delta_{\\text{lattice}}(\\text{disks in } \\mathbb{R}^2) \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069 \\qquad (\\text{general packings: cited theorem})',
     plainSummary:
-      'No matter how cleverly you arrange congruent coins on a table, you can never cover more than about $90.69\\%$ of the plane. The winner is the hexagonal honeycomb lattice where every coin kisses $6$ neighbors.',
+      'Among all **lattice** packings of congruent disks in $\\mathbb{R}^2$, the hexagonal honeycomb lattice achieves the exact maximum density $\\frac{\\pi}{2\\sqrt{3}} \\approx 90.69\\%$ — proved completely below via Gauss reduction. The stronger theorem that **no** non-lattice packing beats $\\frac{\\pi}{2\\sqrt{3}}$ (Thue, 1892/1910; first complete proof by Fejes Tóth, 1940) is **cited, not proved here**.',
     conceptBreakdown: [
       {
         term: 'Packing density $\\delta$',
-        latex: '\\delta = \\frac{\\operatorname{area}(\\text{disk})}{\\det(\\Lambda)} = \\frac{\\pi r^2}{4r^2 \\sin\\theta} = \\frac{\\pi}{4\\sin\\theta}',
+        latex: '\\delta = \\frac{\\operatorname{area}(\\text{disk})}{\\det(\\Lambda)} = \\frac{\\pi r^2}{\\|v_1\\|\\,\\|v_2\\|\\sin\\varphi}',
         explanation:
-          'Each fundamental parallelogram of the lattice holds the equivalent of one complete disk of area $\\pi r^2$. Shrinking the basis angle $\\theta$ from $90^\\circ$ down to $60^\\circ$ shrinks $\\sin\\theta$ from $1$ to $\\frac{\\sqrt{3}}{2}$, boosting density.',
+          'Each fundamental parallelogram of the lattice holds the equivalent of one complete disk of area $\\pi r^2$. For equal shortest vectors of length $2r$, this simplifies to $\\delta = \\frac{\\pi}{4\\sin\\varphi}$.',
       },
       {
         term: 'Kissing number',
@@ -467,24 +468,24 @@ export const theoremGuides: Record<string, TheoremGuide> = {
           'The number of congruent disks that can touch a single central disk simultaneously without overlapping.',
       },
       {
-        term: 'Voronoi cell',
-        latex: '\\text{square } (90^\\circ) \\longrightarrow \\text{regular hexagon } (60^\\circ)',
+        term: 'General vs. lattice packings',
+        latex: '\\delta_{\\text{general}} \\le \\frac{\\pi}{2\\sqrt{3}} \\text{ (Thue / Fejes Tóth)}',
         explanation:
-          'The set of points closer to a given disk center than to any other. Packing density is simply the fraction of each Voronoi cell filled by its disk.',
+          'The proof steps below bound ONLY lattice packings. Proving that irregular (non-lattice) arrangements cannot beat the hexagonal lattice requires extra geometric machinery (e.g., Delaunay triangulations or Voronoi cells) and is cited rather than proved here.',
       },
     ],
     proofSteps: [
       {
-        title: 'Place disks of radius $r$ at lattice points',
-        body: 'Non-overlapping requires every nonzero lattice vector to have length at least $2r$.',
+        title: 'Take a Gauss-reduced basis of the packing lattice $\\Lambda$',
+        body: 'Non-overlapping requires every nonzero lattice vector to have length at least $2r$. Choose a Lagrange–Gauss reduced basis $(v_1, v_2)$ so $\\|v_2\\| \\ge \\|v_1\\| \\ge 2r$ and the angle $\\varphi$ lies in $[60^\\circ, 120^\\circ]$.',
       },
       {
-        title: 'Optimize the lattice angle $\\theta$',
-        body: 'With two shortest vectors of equal length $2r$ meeting at angle $\\theta \\in [60^\\circ, 120^\\circ]$, the covolume is $(2r)^2 \\sin\\theta$, minimized at $\\theta = 60^\\circ$ (or $120^\\circ$).',
+        title: 'Lower-bound the covolume $\\det(\\Lambda)$',
+        body: 'On $[60^\\circ, 120^\\circ]$, $\\sin\\varphi \\ge \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$. Therefore $\\det(\\Lambda) = \\|v_1\\|\\,\\|v_2\\|\\,\\sin\\varphi \\ge (2r)(2r)\\frac{\\sqrt{3}}{2} = 2\\sqrt{3}\\,r^2$, with equality iff $\\|v_1\\| = \\|v_2\\| = 2r$ and $\\varphi \\in \\{60^\\circ, 120^\\circ\\}$.',
       },
       {
-        title: 'Compute the optimal ratio',
-        body: 'At $\\theta = 60^\\circ$, $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$, giving $\\delta = \\frac{\\pi r^2}{2\\sqrt{3}\\,r^2} = \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069$.',
+        title: 'Compute the optimal lattice ratio (and cite the general case)',
+        body: 'Thus $\\delta_{\\text{lattice}} = \\frac{\\pi r^2}{\\det(\\Lambda)} \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069$. That the same upper bound holds for *all* (possibly non-lattice) packings of congruent disks in $\\mathbb{R}^2$ is Thue’s theorem (completed by Fejes Tóth, 1940), cited here without proof.',
       },
     ],
     invariantsLatex: [
@@ -526,7 +527,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       'K \\text{ compact, convex, } (-K = K),\\; \\operatorname{vol}(K) \\ge 2^n \\det(\\Lambda) \\;\\Longrightarrow\\; K \\cap (\\Lambda \\setminus \\{0\\}) \\ne \\emptyset',
     plainSummary:
-      'Shrink a symmetric convex body $K$ by half so its volume beats $\\det(\\Lambda)$. Blichfeldt gives two distinct points $x, y \\in \\frac{1}{2}K$ differing by a lattice vector; symmetry and convexity snap $\\frac{x - y}{2}$ straight into $K$!',
+      'Shrink a symmetric convex body $K$ by half so its volume beats $\\det(\\Lambda)$. Blichfeldt gives two distinct points $x, y \\in \\frac{1}{2}K$ differing by a nonzero lattice vector; symmetry and convexity snap $x - y$ straight into $K$! A compactness limit handles exact equality.',
     conceptBreakdown: [
       {
         term: 'Central symmetry ($-K = K$)',
@@ -549,16 +550,16 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     ],
     proofSteps: [
       {
-        title: 'Shrink $K$ by half',
-        body: 'Set $S = \\frac{1}{2}K$. By the scaling law, $\\operatorname{vol}(S) = \\frac{1}{2^n}\\operatorname{vol}(K) > \\det(\\Lambda)$ (for strict inequality).',
+        title: 'Strict case: shrink $K$ by half',
+        body: 'Assume first that $\\operatorname{vol}(K) > 2^n \\det(\\Lambda)$ and set $S = \\frac{1}{2}K$. By the scaling law, $\\operatorname{vol}(S) = \\frac{1}{2^n}\\operatorname{vol}(K) > \\det(\\Lambda)$.',
       },
       {
-        title: 'Apply Blichfeldt’s theorem to $S$',
-        body: 'There exist distinct $x, y \\in \\frac{1}{2}K$ such that $v = x - y \\in \\Lambda \\setminus \\{0\\}$.',
+        title: 'Apply Blichfeldt’s theorem and midpoint convexity',
+        body: 'Blichfeldt yields distinct $x, y \\in \\frac{1}{2}K$ with $v = x - y \\in \\Lambda \\setminus \\{0\\}$. Since $2x, 2y \\in K$, central symmetry gives $-2y \\in K$, and convexity puts their midpoint $\\frac{2x + (-2y)}{2} = x - y = v$ inside $K$.',
       },
       {
-        title: 'Bring $v$ inside $K$ using symmetry + convexity',
-        body: 'Since $2x \\in K$ and $2y \\in K$, central symmetry gives $-2y \\in K$, and convexity puts their midpoint $\\frac{2x + (-2y)}{2} = x - y = v$ inside $K$!',
+        title: 'Equality case for compact $K$',
+        body: 'Now suppose $\\operatorname{vol}(K) = 2^n \\det(\\Lambda)$ with $K$ compact. For each integer $m \\ge 1$, the dilated body $K_m = (1 + \\frac{1}{m})K$ is convex, symmetric, and has $\\operatorname{vol}(K_m) > 2^n \\det(\\Lambda)$, so the strict case gives a nonzero lattice point $v_m \\in K_m \\cap (\\Lambda \\setminus \\{0\\})$. Every $v_m$ lies in the bounded set $2K$; since $\\Lambda$ is discrete, $2K \\cap (\\Lambda \\setminus \\{0\\})$ is finite. By pigeonhole, one fixed $v \\in \\Lambda \\setminus \\{0\\}$ satisfies $v \\in (1 + \\frac{1}{m})K$ for infinitely many $m$, i.e., $\\frac{m}{m+1}v \\in K$. Because $K$ is closed and $\\frac{m}{m+1}v \\to v$, we conclude $v \\in K$.',
       },
     ],
     invariantsLatex: [
@@ -575,7 +576,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Missing central symmetry',
         detail:
-          'Shift the center to $(0.5, 0)$ — even a huge thin strip of area $1000$ drawn between lattice lines avoids every point of $\\mathbb{Z}^2$!',
+          'Shift the center to $(0.5, 0)$ — the vertical strip $[0.1, 0.9] \\times [-625, 625]$ has area $1000$ and is convex, yet sits strictly between vertical lattice lines $x = 0$ and $x = 1$ and avoids every point of $\\mathbb{Z}^2$!',
       },
       {
         label: 'Higher dimensions ($2^n$ growth)',
@@ -636,20 +637,20 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
     ],
     invariantsLatex: [
-      'Pullback area: $\\operatorname{vol}(K) = \\frac{2^n \\prod c_i}{|\\det(L)|}$',
+      'Pullback area on $\\mathbb{Z}^n$: $\\operatorname{vol}(K) = \\frac{2^n \\prod c_i}{|\\det(L)|}$ (on a general lattice $\\Lambda$, require $\\prod c_i \\ge |\\det(L)|\\det(\\Lambda)$)',
       'Trade-off rule: making $c_1$ tiny forces $c_2$ larger, keeping $c_1 c_2$ constant',
-      'Strict inequality $\\prod c_i > |\\det(L)|$ gives $|L_i(x)| < c_i$',
+      'Strict inequality $\\prod c_i > |\\det(L)|$ gives $|L_i(x)| < c_i$ (shrink every $c_i$ slightly so the product still satisfies $\\ge |\\det(L)|$)',
     ],
     limitsLatex: [
       {
         label: 'Singular matrix ($\\det(L) = 0$)',
         detail:
-          'When rows of $L$ are linearly dependent, the parallelogram stretches into an infinite strip containing an entire line of integer solutions.',
+          'When rows of $L$ are linearly dependent, the region stretches into an unbounded slab of infinite volume containing infinitely many integer points (though its kernel line contains nonzero integer points only if its slope is rational).',
       },
       {
-        label: 'Dirichlet’s approximation theorem',
+        label: 'Dirichlet’s approximation theorem (strict + $x \\ne 0$)',
         detail:
-          'Choose $L_1 = \\alpha x - y$, $L_2 = x$ ($|\\det(L)| = 1$), $c_1 = 1/N$, $c_2 = N$: you immediately get $1 \\le x \\le N$ with $|\\alpha x - y| < 1/N$.',
+          'For integer $N \\ge 1$, pick any $0 < \\varepsilon < 1$ and apply Minkowski to $L_1 = \\alpha x - y$, $L_2 = x$ ($|\\det(L)| = 1$) with $c_1 = \\frac{1}{N+\\varepsilon}$ and $c_2 = N + \\varepsilon$ (so $c_1 c_2 = 1$). We get $(x, y) \\in \\mathbb{Z}^2 \\setminus \\{(0,0)\\}$ with $|x| \\le N + \\varepsilon \\implies |x| \\le N$ (since $x \\in \\mathbb{Z}$), and $|\\alpha x - y| \\le \\frac{1}{N+\\varepsilon} < \\frac{1}{N}$. If $x = 0$, then $|y| < 1/N \\le 1$ forces $y = 0$, contradiction! Negating $(x, y)$ if needed gives $1 \\le x \\le N$ with $|\\alpha x - y| < 1/N$.',
       },
       {
         label: 'Boundary hits',
@@ -697,16 +698,16 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     ],
     proofSteps: [
       {
-        title: 'Map fractions to lattice rays',
-        body: 'Associate each reduced fraction $a/b$ with the lattice vector $v = (b, a)$, whose slope is literally $a/b$.',
+        title: 'Show triangle $\\triangle(O, v_1, v_2)$ contains no extra lattice points',
+        body: 'Map $a/b \\mapsto v_1 = (b, a)$ and $c/d \\mapsto v_2 = (d, c)$. Edges $Ov_1$ and $Ov_2$ have no interior lattice points because $\\gcd(b, a) = \\gcd(d, c) = 1$. Any other lattice point $p = sv_1 + tv_2$ in the closed triangle (with $s, t \\ge 0, s + t \\le 1$, not a corner) has slope strictly between $a/b$ and $c/d$ and $x$-coordinate $0 < sb + td \\le (s + t)\\max(b, d) \\le \\max(b, d) \\le N$. Dividing $p$ by $\\gcd$ yields a reduced fraction strictly between $a/b$ and $c/d$ with denominator $\\le N$, contradicting adjacency in $F_N$.',
       },
       {
-        title: 'Look at the empty triangle',
-        body: 'If $a/b < c/d$ are adjacent in $F_N$, then no reduced fraction lies strictly between them with denominator $\\le N$. The parallelogram spanned by $(b, a)$ and $(d, c)$ has no interior or edge lattice points.',
+        title: 'Reflect the triangle to prove the whole parallelogram is empty',
+        body: 'Consider the central reflection $p \\mapsto v_1 + v_2 - p$ across the midpoint $\\frac{v_1 + v_2}{2}$. This bijection sends lattice points to lattice points and maps the upper triangle $\\triangle(v_1, v_2, v_1 + v_2)$ onto $\\triangle(O, v_1, v_2)$. Because the first triangle holds no lattice points other than its corners, the closed parallelogram $P = \\{sv_1 + tv_2 : 0 \\le s, t \\le 1\\}$ holds no lattice points other than its four corners!',
       },
       {
-        title: 'Apply determinant / Pick area',
-        body: 'By Pick’s theorem, the empty triangle has area $\\frac{1}{2}$, so the parallelogram has area $bc - ad = 1$ — meaning $\\{v_1, v_2\\}$ is a $\\mathbb{Z}$-basis of $\\mathbb{Z}^2$!',
+        title: 'Conclude $\\{v_1, v_2\\}$ is a $\\mathbb{Z}$-basis so $bc - ad = 1$',
+        body: 'Take any $q \\in \\mathbb{Z}^2$, write $q = \\alpha v_1 + \\beta v_2$ with $\\alpha, \\beta \\in \\mathbb{R}$, and subtract $\\lfloor \\alpha \\rfloor v_1 + \\lfloor \\beta \\rfloor v_2 \\in \\mathbb{Z}^2$. The remainder lies in the half-open parallelogram $\\{sv_1 + tv_2 : 0 \\le s, t < 1\\} \\cap \\mathbb{Z}^2 = \\{O\\}$, so $\\alpha, \\beta \\in \\mathbb{Z}$! Thus $\\{v_1, v_2\\}$ generates $\\mathbb{Z}^2$, giving $bc - ad = |\\det([v_1, v_2])| = 1$ (without needing Pick’s theorem).',
       },
     ],
     invariantsLatex: [
@@ -820,7 +821,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Pick & Reeve',
     navGroup: 'geometry',
     statementLatex:
-      'A = i + \\frac{b}{2} - 1 \\quad(\\text{simple polygons in } \\mathbb{R}^2) \\qquad\\text{vs.}\\qquad \\operatorname{Vol}(T_k) = \\frac{k}{6} \\text{ in } \\mathbb{R}^3',
+      'A = i + \\frac{b}{2} - 1 \\quad(\\text{simple polygons in } \\mathbb{R}^2) \\qquad\\text{vs.}\\qquad \\operatorname{Vol}(T_k) = \\frac{k}{6} \\quad (k \\in \\mathbb{Z}_{\\ge 1})',
     plainSummary:
       'In 2D, Pick’s formula computes area from just interior ($i$) and boundary ($b$) lattice points — but ONLY for simple polygons without holes. In 3D, the Reeve tetrahedron $T_k$ destroys any similar formula completely!',
     conceptBreakdown: [

@@ -51,7 +51,7 @@ export const BASIC_TERMS_BY_TRACK: TrackTermGroup[] = [
         symbol: '\\nu,\\; \\tau,\\; \\alpha,\\; \\beta',
         term: 'Matching & cover numbers',
         explanation:
-          '$\\nu(G)$ is the largest number of non-touching edges (matching). $\\tau(G)$ is the smallest set of vertices touching every edge (vertex cover). $\\alpha(G)$ is the largest set of non-adjacent vertices, and $\\beta(G)$ is the smallest set of edges touching every vertex.',
+          '$\\nu(G)$ is the largest number of non-touching edges (matching). $\\tau(G)$ is the size of the smallest set of vertices touching every edge (vertex cover). $\\alpha(G)$ is the size of the largest set of non-adjacent vertices, and $\\beta(G)$ is the size of the smallest set of edges touching every vertex.',
       },
     ],
   },

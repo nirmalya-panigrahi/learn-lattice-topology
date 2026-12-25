@@ -21,8 +21,11 @@ export function ThuePackingViz() {
   const currentDensity = thuePackingDensity(angle) * radiusRatio * radiusRatio;
   const isHex = Math.abs(angle - 60) < 1.5 || Math.abs(angle - 120) < 1.5;
   const isSquare = Math.abs(angle - 90) < 1.5;
-  const overlapping = angle < 59.5 || angle > 120.5;
-  const kissing = isHex && radiusRatio > 0.98 ? 6 : isSquare && radiusRatio > 0.98 ? 4 : radiusRatio > 0.98 ? 4 : 0;
+  const acuteRad = Math.min(rad, Math.PI - rad);
+  const minDist = DIST * Math.min(1, 2 * Math.sin(acuteRad / 2));
+  const overlapping = 2 * r > minDist + 0.5;
+  const isTouching = !overlapping && radiusRatio > 0.98 && (Math.abs(2 * r - DIST) < 1);
+  const kissing = isHex && isTouching ? 6 : isSquare && isTouching ? 4 : isTouching ? 4 : 0;
 
   const centers: Array<{x: number; y: number; i: number; j: number}> = [];
   for (let i = -3; i <= 3; i++) {
@@ -160,13 +163,14 @@ export function ThuePackingViz() {
           </span>
         </>
       }
+      caption="Proof covers lattice packings; general disk packings cite Thue / Fejes Tóth"
       readouts={[
         {
           label: 'Packing density δ',
           math: overlapping ? '\\text{overlap!}' : `\\delta = ${(currentDensity * 100).toFixed(2)}\\%`,
           tone: overlapping ? 'bad' : isHex && radiusRatio > 0.98 ? 'good' : 'default',
         },
-        {label: 'Thue optimum (60°)', math: `\\frac{\\pi}{2\\sqrt{3}} \\approx ${(maxHexDensity * 100).toFixed(2)}\\%`},
+        {label: 'Hex lattice opt. (60°)', math: `\\frac{\\pi}{2\\sqrt{3}} \\approx ${(maxHexDensity * 100).toFixed(2)}\\%`},
         {label: 'Square grid (90°)', math: `\\frac{\\pi}{4} \\approx ${(squareDensity * 100).toFixed(2)}\\%`},
         {label: 'Kissing number', math: overlapping ? '-' : `${kissing}`},
       ]}

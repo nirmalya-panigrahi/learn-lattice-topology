@@ -3,17 +3,17 @@ import {crossingLemmaBound, crossingSampleStats} from '../../utils/graphMath';
 import {MathTex} from '../MathTex';
 import {SegmentedOption, SliderControl, VisualizerFrame} from './VisualizerFrame';
 
-type GraphChoice = 'k5' | 'k9' | 'k12';
+type GraphChoice = 'k5' | 'k12' | 'k20';
 
-const PRESETS: Record<GraphChoice, {label: string; v: number; e: number; cr: number}> = {
-  k5: {label: 'K₅ (sparse)', v: 5, e: 10, cr: 1},
-  k9: {label: 'K₉ (E = 4V)', v: 9, e: 36, cr: 36},
-  k12: {label: 'K₁₂ (dense)', v: 12, e: 66, cr: 165},
+const PRESETS: Record<GraphChoice, {label: string; v: number; e: number; cr: number; crExact: boolean}> = {
+  k5: {label: 'K₅ (sparse)', v: 5, e: 10, cr: 1, crExact: true},
+  k12: {label: 'K₁₂ (Euler wins)', v: 12, e: 66, cr: 150, crExact: true},
+  k20: {label: 'K₂₀ (Lemma wins)', v: 20, e: 190, cr: 1620, crExact: false},
 };
 
 export function CrossingLemmaViz() {
-  const [choice, setChoice] = useState<GraphChoice>('k12');
-  const [p, setP] = useState<number>(0.73);
+  const [choice, setChoice] = useState<GraphChoice>('k20');
+  const [p, setP] = useState<number>(0.42);
 
   const g = PRESETS[choice];
   const lemma = crossingLemmaBound(g.v, g.e);
@@ -155,8 +155,8 @@ export function CrossingLemmaViz() {
         }}
         options={[
           {value: 'k5', label: 'K₅'},
-          {value: 'k9', label: 'K₉'},
           {value: 'k12', label: 'K₁₂'},
+          {value: 'k20', label: 'K₂₀'},
         ]}
       />
       <SliderControl
@@ -188,10 +188,10 @@ export function CrossingLemmaViz() {
       stage={stage}
       controls={controls}
       onReset={() => {
-        setChoice('k12');
-        setP(0.73);
+        setChoice('k20');
+        setP(0.42);
       }}
-      caption="Crossing Lemma applies only when E ≥ 4V"
+      caption="On K₁₂ Euler (36) beats Lemma (31.2); on K₂₀ Lemma (267.9) beats Euler (136)"
       legend={
         <>
           <span className="inline-flex items-center gap-1.5">
@@ -214,9 +214,13 @@ export function CrossingLemmaViz() {
         {
           label: 'Lemma lower bound',
           math: `\\frac{E^3}{64V^2} = ${lemma.bound.toFixed(2)}`,
-          tone: lemma.applicable ? 'good' : 'warn',
+          tone: !lemma.applicable ? 'warn' : lemma.bound > lemma.eulerLower ? 'good' : 'warn',
         },
-        {label: 'Actual cr(G) / Euler', math: `${g.cr} \\;/\\; ${lemma.eulerLower}`},
+        {label: 'Euler lower bound', math: `E - 3V + 6 = ${lemma.eulerLower}`},
+        {
+          label: g.crExact ? 'Exact cr(G)' : 'Known upper Z(20)',
+          math: g.crExact ? `\\operatorname{cr} = ${g.cr}` : `\\operatorname{cr} \\le ${g.cr}`,
+        },
       ]}
     />
   );

@@ -301,7 +301,7 @@ export function EulerGenusViz() {
       stage={stage}
       controls={controls}
       onReset={reset}
-      caption="Drag any vertex to recompute crossings live"
+      caption="Edge bound requires simple, connected cellular embedding with a cycle (r ≥ 3)"
       legend={
         <>
           <span className="inline-flex items-center gap-1.5">

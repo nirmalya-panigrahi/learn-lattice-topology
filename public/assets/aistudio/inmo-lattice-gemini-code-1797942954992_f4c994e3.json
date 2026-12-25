@@ -29,7 +29,7 @@
           "id": "blichfeldt_translation",
           "name": "Blichfeldt's Translation Theorem",
           "dimension_support": ["2D", "3D"],
-          "statement": "If S is a measurable subset of R^n with vol(S) > det(Lambda), then there exist two distinct points x, y in S such that x - y is in Lambda.",
+          "statement": "If S is a measurable subset of R^n with vol(S) > det(Lambda), then there exist two distinct points x, y in S such that x - y is in Lambda \\ {0}.",
           "key_invariants": [
             "Lattice covolume det(Lambda) is invariant under unimodular basis changes.",
             "Sum of indicator measures of translated pieces S_v = S intersect (v + F) equals vol(S)."
@@ -66,7 +66,7 @@
           "id": "thue_lattice_packing",
           "name": "2D Lattice Packing & Thue Density Bound",
           "dimension_support": ["2D", "3D"],
-          "statement": "For any packing of congruent disks in R^2, the density is at most pi / (2 * sqrt(3)) approx 0.9069, achieved by hexagonal lattices.",
+          "statement": "For any packing of congruent disks in R^2, the density is at most pi / (2 * sqrt(3)) approx 0.9069, achieved by hexagonal lattices (proved here for lattice packings; general disk packings follow from Thue's theorem / Fejes Toth, cited).",
           "key_invariants": [
             "Minimum center-to-center distance d_min = 2r sets the packing radius.",
             "Hexagonal lattice kissing number is 6; 3D cubic lattice sphere packing density is pi / 6 approx 0.5236 for comparison."
@@ -146,7 +146,7 @@
           "id": "minkowski_linear_forms",
           "name": "Minkowski's Linear Forms / Determinant Bound",
           "dimension_support": ["2D", "3D"],
-          "statement": "For a system of n linear forms L_i(x) with |det(L)| = det(Lambda) and positive bounds c_1 ... c_n with prod(c_i) >= det(Lambda), there exists nonzero x in Lambda with |L_i(x)| <= c_i (strict inequality if prod(c_i) > det(Lambda)).",
+          "statement": "For a system of n linear forms L_i(x) and positive bounds c_1, ..., c_n with prod(c_i) >= |det(L)| * det(Lambda), there exists nonzero x in Lambda with |L_i(x)| <= c_i (strict inequality if prod(c_i) > |det(L)| * det(Lambda)).",
           "key_invariants": [
             "Affine pullback maps parallelepipeds { |L_i(x)| <= c_i } to symmetric boxes.",
             "Product of bound ratios controls existence rather than individual coordinate sizes."
@@ -256,7 +256,7 @@
           "statement": "Pick's theorem (A = i + b/2 - 1) holds only for simple lattice polygons in R^2; it fails for self-intersecting polygons, holes, and has no direct analogue in R^3.",
           "key_invariants": [
             "Euler characteristic chi governs triangulation counts in 2D.",
-            "Reeve tetrahedra T_k with vertices (0,0,0), (1,0,0), (0,1,0), (1,1,k) have no interior or other boundary lattice points yet volume k/6."
+            "Reeve tetrahedra T_k (k >= 1) with vertices (0,0,0), (1,0,0), (0,1,0), (1,1,k) have no interior or other boundary lattice points yet volume k/6."
           ],
           "degenerate_and_boundary_limits": [
             "Collinear boundary vertices increase b without changing the polygon's geometric shape.",
@@ -327,7 +327,7 @@
           "statement": "A basis (v1, v2) of a 2D lattice is Gauss-reduced if ||v1|| <= ||v2|| <= ||v2 - m*v1|| for all m in Z, which forces |<v1, v2>| <= ||v1||^2 / 2 (angle between 60 and 120 degrees).",
           "key_invariants": [
             "v1 is guaranteed to be a shortest nonzero vector of the lattice.",
-            "Covector area ||v1|| * ||v2|| * sin(phi) = det(Lambda) stays constant."
+            "Covolume (parallelogram area) ||v1|| * ||v2|| * sin(phi) = det(Lambda) stays constant."
           ],
           "degenerate_and_boundary_limits": [
             "phi = 60 degrees or 120 degrees gives the hexagonal kissing boundary.",
