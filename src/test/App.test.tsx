@@ -89,6 +89,10 @@ describe('Lemma & Lattice Integration Flows', () => {
     await userEvent.click(screen.getByRole('tab', {name: /Limits & Counterexamples/i}));
     expect(screen.getByText(/Minimal false alarm/i)).toBeInTheDocument();
 
+    // Open Problems tab (shows explicit empty state for concepts without verified problems)
+    await userEvent.click(screen.getByRole('tab', {name: /^Problems$/i}));
+    expect(screen.getByRole('heading', {name: /No verified problems yet/i})).toBeInTheDocument();
+
     // Jump to Pick & Reeve via collapsible side nav
     const sideNav = screen.getByRole('complementary', {name: /Side navigation/i});
     await userEvent.click(within(sideNav).getByRole('button', {name: /Pick & Reeve/i}));

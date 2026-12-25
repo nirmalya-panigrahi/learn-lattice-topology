@@ -1,14 +1,16 @@
 import {ArrowLeft, ArrowRight} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
+import {getProblemsForConcept} from '../data/competitionProblems';
 import {getAnatomyBlueprint} from '../data/diagramAnatomy';
 import {getTheoremTabLabel} from '../data/mathTabLabels';
 import {PEDAGOGY_NOTES} from '../data/pedagogyNotes';
 import type {TheoremItem} from '../types/curriculum';
+import {CompetitionProblems} from './CompetitionProblems';
 import {InteractiveConceptDiagram} from './InteractiveConceptDiagram';
 import {MathTex, MathText} from './MathTex';
 import {TheoremVisualizer} from './visualizers/TheoremVisualizer';
 
-type ExplanationTab = 'diagram' | 'limits' | 'pitfalls';
+type ExplanationTab = 'diagram' | 'limits' | 'pitfalls' | 'problems';
 
 interface ConceptPageProps {
   theorem: TheoremItem;
@@ -38,6 +40,7 @@ export function ConceptPage({
   const {guide} = theorem;
   const pedagogy = PEDAGOGY_NOTES[theorem.id];
   const anatomy = useMemo(() => getAnatomyBlueprint(theorem.id, guide), [theorem.id, guide]);
+  const problems = useMemo(() => getProblemsForConcept(theorem.id), [theorem.id]);
   const trackLabel = theorem.track === 'graphs' ? 'Track 01 · Topology & Matching' : 'Track 02 · Lattice Geometry';
 
   return (
@@ -158,6 +161,10 @@ export function ConceptPage({
               {id: 'diagram', label: 'Breakdown & Steps'},
               {id: 'limits', label: 'Limits & Counterexamples'},
               {id: 'pitfalls', label: 'Uses & Pitfalls'},
+              {
+                id: 'problems',
+                label: problems.length > 0 ? `Problems (${problems.length})` : 'Problems',
+              },
             ] as const
           ).map((item) => (
             <button
@@ -259,6 +266,8 @@ export function ConceptPage({
             </div>
           </div>
         )}
+
+        {tab === 'problems' && <CompetitionProblems key={theorem.id} problems={problems} />}
       </section>
 
       {/* Quiet Prev / Index / Next Footer */}
