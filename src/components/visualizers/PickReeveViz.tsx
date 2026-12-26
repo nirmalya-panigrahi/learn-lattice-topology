@@ -293,8 +293,12 @@ export function PickReeveViz() {
           : [
               {label: 'Lattice points', math: 'i = 0,\\; b = 4 \\text{ (fixed!)}'},
               {
-                label: 'Volume k / 6',
-                math: `\\operatorname{Vol}(T_${reeveK}) = \\frac{${reeveK}}{6} \\approx ${reeveVolume(reeveK).toFixed(3)}`,
+                label: (
+                  <>
+                    Volume <MathTex math="k/6" />
+                  </>
+                ),
+                math: `\\operatorname{Vol}(T_{${reeveK}}) = \\frac{${reeveK}}{6} \\approx ${reeveVolume(reeveK).toFixed(3)}`,
                 tone: 'warn',
               },
               {label: '3D Pick possible?', math: '\\text{No (unbounded gap)}', tone: 'bad'},

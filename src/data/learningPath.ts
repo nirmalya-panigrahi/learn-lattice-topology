@@ -167,9 +167,17 @@ export const LEARNING_PATH: PathStepMeta[] = [
     buildsOnLabel: 'SLₙ(ℤ) Bases',
   },
   {
-    id: 'farey_primitive_cone',
+    id: 'thue_lattice_packing',
     track: 'lattices',
     stageNumber: 3,
+    stageTitle: 'Optimal disk packing density',
+    buildsOnId: 'lagrange_gauss_reduction',
+    buildsOnLabel: 'Gauss Reduction',
+  },
+  {
+    id: 'farey_primitive_cone',
+    track: 'lattices',
+    stageNumber: 4,
     stageTitle: 'Visible rays & reduced fractions',
     buildsOnId: 'sl_n_z_equivalence',
     buildsOnLabel: 'SLₙ(ℤ) Bases',
@@ -177,7 +185,7 @@ export const LEARNING_PATH: PathStepMeta[] = [
   {
     id: 'ford_circles_tangency',
     track: 'lattices',
-    stageNumber: 4,
+    stageNumber: 5,
     stageTitle: 'Tangent circles for fractions',
     buildsOnId: 'farey_primitive_cone',
     buildsOnLabel: 'Farey Cones',
@@ -185,7 +193,7 @@ export const LEARNING_PATH: PathStepMeta[] = [
   {
     id: 'pick_boundary_obstruction',
     track: 'lattices',
-    stageNumber: 5,
+    stageNumber: 6,
     stageTitle: 'Counting dots & where 3D fails',
     buildsOnId: 'farey_primitive_cone',
     buildsOnLabel: 'Farey Cones',
@@ -193,7 +201,7 @@ export const LEARNING_PATH: PathStepMeta[] = [
   {
     id: 'blichfeldt_translation',
     track: 'lattices',
-    stageNumber: 6,
+    stageNumber: 7,
     stageTitle: 'Continuous pigeonhole on a grid',
     buildsOnId: 'sl_n_z_equivalence',
     buildsOnLabel: 'SLₙ(ℤ) Bases',
@@ -201,7 +209,7 @@ export const LEARNING_PATH: PathStepMeta[] = [
   {
     id: 'minkowski_convex_body',
     track: 'lattices',
-    stageNumber: 7,
+    stageNumber: 8,
     stageTitle: 'Trapping a nonzero grid point',
     buildsOnId: 'blichfeldt_translation',
     buildsOnLabel: 'Blichfeldt’s Theorem',
@@ -209,18 +217,10 @@ export const LEARNING_PATH: PathStepMeta[] = [
   {
     id: 'minkowski_linear_forms',
     track: 'lattices',
-    stageNumber: 8,
+    stageNumber: 9,
     stageTitle: 'Making linear forms small at once',
     buildsOnId: 'minkowski_convex_body',
     buildsOnLabel: 'Minkowski Body',
-  },
-  {
-    id: 'thue_lattice_packing',
-    track: 'lattices',
-    stageNumber: 9,
-    stageTitle: 'Optimal disk packing density',
-    buildsOnId: 'lagrange_gauss_reduction',
-    buildsOnLabel: 'Gauss Reduction',
   },
 ];
 

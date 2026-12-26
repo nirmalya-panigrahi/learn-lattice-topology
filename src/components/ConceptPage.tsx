@@ -202,7 +202,7 @@ export function ConceptPage({
                   {pedagogy.example.steps.map((step, idx) => (
                     <li key={idx} className="flex gap-3">
                       <span className="font-mono text-xs tabular-nums text-slate-400 pt-0.5 shrink-0">
-                        0{idx + 1}.
+                        {String(idx + 1).padStart(2, '0')}.
                       </span>
                       <span>
                         <MathText text={step} />

@@ -131,7 +131,11 @@ export function FareyConeViz() {
             Farey order <MathTex math="N" />
           </>
         }
-        valueLabel={`F_${orderN} (${farey.length} terms)`}
+        valueLabel={
+          <>
+            <MathTex math={`F_{${orderN}}`} /> ({farey.length} terms)
+          </>
+        }
         min={1}
         max={6}
         value={orderN}

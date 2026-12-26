@@ -8,12 +8,66 @@ export interface AnatomyBlueprint {
   hotspots: DiagramHotspot[];
 }
 
-function buildGenericHotspots(guide: TheoremGuide): DiagramHotspot[] {
+const GENERIC_CHIP_SYMBOLS: Record<string, [string, string, string]> = {
+  crossing_lemma_reductions: [
+    '\\operatorname{cr}(G) \\ge E - 3V + 6',
+    '\\mathbb{E}[\\operatorname{cr}(G_p)]',
+    'p = \\tfrac{4V}{E}',
+  ],
+  kuratowski_obstructions: [
+    '\\deg(w) = 2',
+    'G / e',
+    '\\deg \\ge 3',
+  ],
+  hall_deficiency_duality: [
+    'N(S) \\subseteq B',
+    '\\operatorname{def}(S)',
+    'a_0 - b_1 = \\dots - b_k',
+  ],
+  konig_gallai_duality: [
+    '\\nu(G) \\le \\tau(G)',
+    '\\alpha + \\tau = n',
+    'C_3:\\; \\nu < \\tau',
+  ],
+  blichfeldt_translation: [
+    '\\det(\\Lambda) = \\operatorname{vol}(F)',
+    'S_v \\subseteq F',
+    'x - y \\in \\Lambda',
+  ],
+  thue_lattice_packing: [
+    '\\delta = \\tfrac{\\pi r^2}{\\det(\\Lambda)}',
+    'A_2:\\; 6\\text{ neighbors}',
+    '\\delta \\le \\tfrac{\\pi}{2\\sqrt{3}}',
+  ],
+  minkowski_linear_forms: [
+    'L_i(x)',
+    '\\operatorname{area}(K) = \\tfrac{4c_1 c_2}{|\\det(L)|}',
+    '\\prod c_i \\ge |\\det(L)|',
+  ],
+  ford_circles_tangency: [
+    'r = \\tfrac{1}{2q^2}',
+    'd^2 - (r_1 + r_2)^2',
+    '|\\alpha - p/q| < \\tfrac{1}{\\sqrt{5}\\,q^2}',
+  ],
+  pick_boundary_obstruction: [
+    'b = \\sum \\gcd',
+    '\\text{Simple polygon}',
+    '\\operatorname{Vol}(T_k) = \\tfrac{k}{6}',
+  ],
+  sl_n_z_equivalence: [
+    '\\det(U) = \\pm 1',
+    '\\mathrm{SL}_n(\\mathbb{Z})',
+    '[\\Lambda : \\Lambda(BU)]',
+  ],
+};
+
+function buildGenericHotspots(theoremId: string, guide: TheoremGuide): DiagramHotspot[] {
   const positions: Array<{x: number; y: number; tone: DiagramHotspot['tone']}> = [
     {x: 105, y: 95, tone: 'blue'},
     {x: 230, y: 145, tone: 'amber'},
     {x: 355, y: 95, tone: 'emerald'},
   ];
+  const chips = GENERIC_CHIP_SYMBOLS[theoremId];
 
   return guide.conceptBreakdown.slice(0, 3).map((item, idx) => {
     const pos = positions[idx % positions.length];
@@ -23,7 +77,7 @@ function buildGenericHotspots(guide: TheoremGuide): DiagramHotspot[] {
       x: pos.x,
       y: pos.y,
       label: item.term,
-      symbolLatex: item.latex ? item.latex.split(',')[0].slice(0, 28) : `\\text{Part } ${idx + 1}`,
+      symbolLatex: chips?.[idx] ?? (item.latex || `\\text{Part } ${idx + 1}`),
       tone: pos.tone,
       summaryLatex: item.explanation,
       steps: proofStep
@@ -292,6 +346,6 @@ export function getAnatomyBlueprint(theoremId: string, guide: TheoremGuide): Ana
   return {
     ariaLabel: `Interactive diagram breaking down ${guide.shortTitle}`,
     backdrop: <GenericBackdrop />,
-    hotspots: buildGenericHotspots(guide),
+    hotspots: buildGenericHotspots(theoremId, guide),
   };
 }

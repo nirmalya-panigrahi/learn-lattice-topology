@@ -131,7 +131,7 @@ export function SideNav({
                           <span className="font-mono text-[11px] tabular-nums text-slate-400 shrink-0">
                             {String(item.stageNumber).padStart(2, '0')}
                           </span>
-                          <span className="leading-snug truncate">
+                          <span className="leading-relaxed py-0.5 min-w-0">
                             <MathText text={getTheoremTabLabel(item.id, item.shortTitle)} />
                           </span>
                         </button>

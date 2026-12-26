@@ -68,7 +68,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
     example: {
       title: 'Comparing Euler vs. the Crossing Lemma on $K_{12}$ and $K_{20}$',
       steps: [
-        'On $K_{12}$ ($V = 12, E = 66$), $E \\ge 4V = 48$ holds, yet the lemma gives $\\frac{66^3}{64 \\cdot 12^2} \\approx 31.2$, which is **weaker** than Euler’s $66 - 30 = 36$!',
+        'On $K_{12}$ ($V = 12, E = 66$), $E \\ge 4V = 48$ holds, yet the lemma gives $\\frac{66^3}{64 \\cdot 12^2} \\approx 31.2$, which is weaker than Euler’s $66 - 30 = 36$!',
         'Because the lemma grows like $E^3/V^2 \\sim V^4$ while Euler grows like $V^2$, the lemma overtakes Euler on $K_V$ once $V \\ge 15$.',
         'Take $K_{20}$ ($V = 20, E = \\binom{20}{2} = 190$): clearly $E = 190 \\ge 4V = 80$.',
         'Euler gives only $\\operatorname{cr}(K_{20}) \\ge 190 - 54 = 136$, whereas the Crossing Lemma gives $\\frac{190^3}{64 \\cdot 20^2} \\approx 267.9$ — nearly double!',
@@ -274,7 +274,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
 
   thue_lattice_packing: {
     everydayIdea:
-      'Arrange identical coins on a table in neat square rows, and each coin touches $4$ neighbors with lots of gaps left over. Slide every second row halfway across to form a honeycomb (angle $60^\\circ$), and each coin touches $6$ neighbors—filling over $90\\%$ of the table! Our proof covers **lattice** packings only; the stronger fact that no irregular (non-lattice) arrangement beats it is Thue’s theorem (completed by Fejes Tóth, 1940), cited here without proof.',
+      'Arrange identical coins on a table in neat square rows, and each coin touches $4$ neighbors with lots of gaps left over. Slide every second row halfway across to form a honeycomb (angle $60^\\circ$), and each coin touches $6$ neighbors—filling over $90\\%$ of the table! Our proof covers lattice packings only; the stronger fact that no irregular (non-lattice) arrangement beats it is Thue’s theorem (completed by Fejes Tóth, 1940), cited here without proof.',
     symbols: [
       {symbol: '\\delta', meaning: 'Fraction of the plane covered by disks (between $0$ and $1$)'},
       {symbol: '\\varphi', meaning: 'Angle between the Gauss-reduced basis arrows of the lattice'},

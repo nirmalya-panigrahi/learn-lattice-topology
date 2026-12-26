@@ -6,7 +6,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Euler & Genus',
     navGroup: 'topology',
     statementLatex:
-      'V - E + F = 2 - 2g \\qquad\\Longrightarrow\\qquad E \\le \\frac{r}{r - 2}\\bigl(V - 2 + 2g\\bigr) \\quad (\\text{connected, simple, with cycle of girth } r \\ge 3)',
+      '\\begin{gathered} V - E + F = 2 - 2g \\quad\\Longrightarrow\\quad E \\le \\frac{r}{r - 2}\\bigl(V - 2 + 2g\\bigr) \\\\[0.35em] \\text{\\small(connected, simple, with cycle of girth } r \\ge 3\\text{)} \\end{gathered}',
     plainSummary:
       'For a connected cellular embedding on a closed orientable surface with $g$ handles, the alternating count $V - E + F$ is fixed at $2 - 2g$. If the graph is also simple and contains at least one cycle (so finite girth $r \\ge 3$ exists, forcing $V \\ge 3$), combining that identity with minimum face length gives a sharp ceiling on $E$.',
     conceptBreakdown: [
@@ -303,7 +303,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'König & Gallai',
     navGroup: 'matching',
     statementLatex:
-      '\\underbrace{\\nu(G) = \\tau(G)}_{\\text{bipartite (König)}} \\qquad\\text{and}\\qquad \\underbrace{\\alpha(G) + \\tau(G) = n,\\quad \\nu(G) + \\beta(G) = n}_{\\text{Gallai (no isolated vertices)}}',
+      '\\begin{gathered} \\underbrace{\\nu(G) = \\tau(G)}_{\\text{bipartite (König)}} \\\\[0.55em] \\underbrace{\\alpha(G) + \\tau(G) = n,\\qquad \\nu(G) + \\beta(G) = n}_{\\text{Gallai (no isolated vertices)}} \\end{gathered}',
     plainSummary:
       'In bipartite graphs, the maximum number of disjoint edges ($\\nu$) equals the minimum number of vertices touching every edge ($\\tau$). In ALL finite graphs, $\\alpha(G) + \\tau(G) = n$; if there are no isolated vertices, $\\nu(G) + \\beta(G) = n$ also holds.',
     conceptBreakdown: [
@@ -451,9 +451,9 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Thue Packing',
     navGroup: 'packing',
     statementLatex:
-      '\\delta_{\\text{lattice}}(\\text{disks in } \\mathbb{R}^2) \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069 \\qquad (\\text{general packings: cited theorem})',
+      '\\begin{gathered} \\delta_{\\text{lattice}}(\\text{disks in } \\mathbb{R}^2) \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069 \\\\[0.35em] \\text{\\small(general packings: cited theorem)} \\end{gathered}',
     plainSummary:
-      'Among all **lattice** packings of congruent disks in $\\mathbb{R}^2$, the hexagonal honeycomb lattice achieves the exact maximum density $\\frac{\\pi}{2\\sqrt{3}} \\approx 90.69\\%$ — proved completely below via Gauss reduction. The stronger theorem that **no** non-lattice packing beats $\\frac{\\pi}{2\\sqrt{3}}$ (Thue, 1892/1910; first complete proof by Fejes Tóth, 1940) is **cited, not proved here**.',
+      'Among all lattice packings of congruent disks in $\\mathbb{R}^2$, the hexagonal honeycomb lattice achieves the exact maximum density $\\frac{\\pi}{2\\sqrt{3}} \\approx 90.69\\%$ — proved completely below via Gauss reduction. The stronger theorem that no non-lattice packing beats $\\frac{\\pi}{2\\sqrt{3}}$ (Thue, 1892/1910; first complete proof by Fejes Tóth, 1940) is cited, not proved here.',
     conceptBreakdown: [
       {
         term: 'Packing density $\\delta$',
@@ -485,7 +485,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
       {
         title: 'Compute the optimal lattice ratio (and cite the general case)',
-        body: 'Thus $\\delta_{\\text{lattice}} = \\frac{\\pi r^2}{\\det(\\Lambda)} \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069$. That the same upper bound holds for *all* (possibly non-lattice) packings of congruent disks in $\\mathbb{R}^2$ is Thue’s theorem (completed by Fejes Tóth, 1940), cited here without proof.',
+        body: 'Thus $\\delta_{\\text{lattice}} = \\frac{\\pi r^2}{\\det(\\Lambda)} \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069$. That the same upper bound holds for all (possibly non-lattice) packings of congruent disks in $\\mathbb{R}^2$ is Thue’s theorem (completed by Fejes Tóth, 1940), cited here without proof.',
       },
     ],
     invariantsLatex: [
@@ -525,7 +525,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Minkowski Body',
     navGroup: 'convexity',
     statementLatex:
-      'K \\text{ compact, convex, } (-K = K),\\; \\operatorname{vol}(K) \\ge 2^n \\det(\\Lambda) \\;\\Longrightarrow\\; K \\cap (\\Lambda \\setminus \\{0\\}) \\ne \\emptyset',
+      '\\begin{gathered} K \\text{ compact, convex, } (-K = K),\\; \\operatorname{vol}(K) \\ge 2^n \\det(\\Lambda) \\\\[0.35em] \\Longrightarrow\\; K \\cap (\\Lambda \\setminus \\{0\\}) \\ne \\emptyset \\end{gathered}',
     plainSummary:
       'Shrink a symmetric convex body $K$ by half so its volume beats $\\det(\\Lambda)$. Blichfeldt gives two distinct points $x, y \\in \\frac{1}{2}K$ differing by a nonzero lattice vector; symmetry and convexity snap $x - y$ straight into $K$! A compactness limit handles exact equality.',
     conceptBreakdown: [
@@ -571,7 +571,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Open boundary counterexample',
         detail:
-          'Toggle to **Open** at $t = 1$ with the square shape: $K = (-1, 1)^2$ has area $4 = 2^2 \\det(\\mathbb{Z}^2)$, yet contains ZERO nonzero lattice points.',
+          'Toggle to Open at $t = 1$ with the square shape: $K = (-1, 1)^2$ has area $4 = 2^2 \\det(\\mathbb{Z}^2)$, yet contains ZERO nonzero lattice points.',
       },
       {
         label: 'Missing central symmetry',
@@ -747,7 +747,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Ford Circles',
     navGroup: 'geometry',
     statementLatex:
-      'C\\!\\left(\\frac{p}{q}\\right):\\; \\text{center} = \\left(\\frac{p}{q},\\, \\frac{1}{2q^2}\\right),\\; r = \\frac{1}{2q^2}; \\qquad \\text{tangent} \\iff |p_1 q_2 - p_2 q_1| = 1',
+      '\\begin{gathered} C\\!\\left(\\frac{p}{q}\\right):\\; \\text{center} = \\left(\\frac{p}{q},\\, \\frac{1}{2q^2}\\right),\\; r = \\frac{1}{2q^2} \\\\[0.4em] \\text{tangent} \\iff |p_1 q_2 - p_2 q_1| = 1 \\end{gathered}',
     plainSummary:
       'Rest a tiny circle above every reduced fraction $p/q$ with radius $\\frac{1}{2q^2}$. Miraculously, no two Ford circles ever overlap — and they kiss each other at a single point precisely when their fractions are Farey neighbors!',
     conceptBreakdown: [
@@ -821,7 +821,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Pick & Reeve',
     navGroup: 'geometry',
     statementLatex:
-      'A = i + \\frac{b}{2} - 1 \\quad(\\text{simple polygons in } \\mathbb{R}^2) \\qquad\\text{vs.}\\qquad \\operatorname{Vol}(T_k) = \\frac{k}{6} \\quad (k \\in \\mathbb{Z}_{\\ge 1})',
+      '\\begin{gathered} A = i + \\frac{b}{2} - 1 \\quad(\\text{simple polygons in } \\mathbb{R}^2) \\\\[0.4em] \\operatorname{Vol}(T_k) = \\frac{k}{6} \\quad (k \\in \\mathbb{Z}_{\\ge 1}) \\end{gathered}',
     plainSummary:
       'In 2D, Pick’s formula computes area from just interior ($i$) and boundary ($b$) lattice points — but ONLY for simple polygons without holes. In 3D, the Reeve tetrahedron $T_k$ destroys any similar formula completely!',
     conceptBreakdown: [
@@ -895,18 +895,18 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'SLₙ(ℤ) Bases',
     navGroup: 'geometry',
     statementLatex:
-      '\\Lambda(B\\,U) = \\Lambda(B) \\iff U \\in GL_n(\\mathbb{Z}) \\iff |\\det(U)| = 1',
+      '\\Lambda(B\\,U) = \\Lambda(B) \\iff U \\in \\mathrm{GL}_n(\\mathbb{Z}) \\iff |\\det(U)| = 1',
     plainSummary:
       'A lattice has infinitely many bases, all linked by integer matrices with determinant $\\pm 1$. Elementary integer shears bend the grid cell wildly while keeping its exact area and every single lattice point unchanged!',
     conceptBreakdown: [
       {
-        term: 'Unimodular matrix $U \\in GL_n(\\mathbb{Z})$',
+        term: 'Unimodular matrix $U \\in \\mathrm{GL}_n(\\mathbb{Z})$',
         latex: 'U \\in \\mathbb{Z}^{n \\times n},\\quad \\det(U) = \\pm 1',
         explanation:
           'If $\\det(U) = \\pm 1$, then $U^{-1} = \\frac{\\operatorname{adj}(U)}{\\det(U)}$ also has pure integer entries! That means every old basis vector is still an integer combination of the new ones.',
       },
       {
-        term: 'Orientation: $SL_n(\\mathbb{Z})$ vs $GL_n(\\mathbb{Z})$',
+        term: 'Orientation: $\\mathrm{SL}_n(\\mathbb{Z})$ vs $\\mathrm{GL}_n(\\mathbb{Z})$',
         latex: '\\det(U) = +1 \\text{ (preserves)},\\quad \\det(U) = -1 \\text{ (flips)}',
         explanation:
           'Swapping $v_1$ and $v_2$ reflects orientation ($\\det = -1$) while still generating the exact same set of dots.',
@@ -921,14 +921,14 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     proofSteps: [
       {
         title: 'Forward direction: same lattice $\\implies |\\det(U)| = 1$',
-        body: 'If $B’ = BU$ and $B = B’W$ for integer matrices $U, W$, then $UW = I_n$. Taking determinants gives $\\det(U)\\det(W) = 1$ in $\\mathbb{Z}$, forcing $\\det(U) = \\pm 1$.',
+        body: 'If $B\' = BU$ and $B = B\'W$ for integer matrices $U, W$, then $UW = I_n$. Taking determinants gives $\\det(U)\\det(W) = 1$ in $\\mathbb{Z}$, forcing $\\det(U) = \\pm 1$.',
       },
       {
         title: 'Backward direction: $|\\det(U)| = 1 \\implies$ same lattice',
-        body: 'By Cramer’s rule, $U^{-1}$ has entries divided only by $\\det(U) = \\pm 1$, so $U^{-1}$ is integer-valued and generates $B$ back from $B’$.',
+        body: 'By Cramer’s rule, $U^{-1}$ has entries divided only by $\\det(U) = \\pm 1$, so $U^{-1}$ is integer-valued and generates $B$ back from $B\'$.',
       },
       {
-        title: 'Elementary shears generate $SL_2(\\mathbb{Z})$',
+        title: 'Elementary shears generate $\\mathrm{SL}_2(\\mathbb{Z})$',
         body: 'Every change of basis is just a sequence of shears $v_i \\leftarrow v_i \\pm v_j$ (which slide one tip parallel to the other vector, preserving area!).',
       },
     ],
@@ -969,7 +969,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     shortTitle: 'Gauss Reduction',
     navGroup: 'geometry',
     statementLatex:
-      '\\|v_1\\| \\le \\|v_2\\| \\quad\\text{and}\\quad |\\langle v_1, v_2 \\rangle| \\le \\frac{\\|v_1\\|^2}{2} \\;\\;\\bigl(60^\\circ \\le \\varphi \\le 120^\\circ\\bigr)',
+      '\\begin{gathered} \\|v_1\\| \\le \\|v_2\\| \\quad\\text{and}\\quad |\\langle v_1, v_2 \\rangle| \\le \\frac{\\|v_1\\|^2}{2} \\\\[0.35em] \\bigl(60^\\circ \\le \\varphi \\le 120^\\circ\\bigr) \\end{gathered}',
     plainSummary:
       'The 2D Euclidean algorithm for vectors! Repeatedly swap so $v_1$ is shorter, then subtract the nearest integer multiple of $v_1$ from $v_2$. When you stop, the angle between them sits inside $[60^\\circ, 120^\\circ]$ and $v_1$ is GUARANTEED to be the shortest nonzero vector in the entire lattice.',
     conceptBreakdown: [
@@ -1030,7 +1030,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     ],
     useCasesLatex: [
       'Finding shortest nonzero vectors in Olympiad inequality and geometry proofs.',
-      'Classifying positive-definite binary quadratic forms up to $SL_2(\\mathbb{Z})$ equivalence.',
+      'Classifying positive-definite binary quadratic forms up to $\\mathrm{SL}_2(\\mathbb{Z})$ equivalence.',
     ],
     pitfallsLatex: [
       'Stopping after one subtraction when the shortened $v_2$ becomes shorter than $v_1$ (you must swap and keep reducing!).',

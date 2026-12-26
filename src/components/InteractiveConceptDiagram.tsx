@@ -185,7 +185,7 @@ export function InteractiveConceptDiagram({
                           : 'text-slate-500 hover:bg-slate-100 border border-transparent'
                       }`}
                     >
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, '0')}
                     </button>
                   ))}
                 </div>

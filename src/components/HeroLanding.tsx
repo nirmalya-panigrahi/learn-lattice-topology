@@ -119,7 +119,7 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
       id: 'area-lattice',
       index: 'Track 02',
       title: 'Lattice Geometry',
-      summary: 'Start with grid moves and short bases, move to fractions and area counts, and finish with optimal packing.',
+      summary: 'Start with grid moves, short bases, and disk packing, explore fractions and area counts, and finish with Minkowski’s geometry of numbers.',
       count: latticeTheorems.length,
       formula: '\\operatorname{vol}(K) \\ge 2^n \\det(\\Lambda)',
       graphic: <LatticeGraphic />,
@@ -184,11 +184,11 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
                           <span className="font-mono text-[11px] tabular-nums text-slate-400 shrink-0">
                             {String(item.stageNumber).padStart(2, '0')}
                           </span>
-                          <span className="text-xs font-medium text-slate-800 group-hover:text-blue-700 transition-colors truncate">
+                          <span className="text-xs font-medium text-slate-800 group-hover:text-blue-700 transition-colors shrink-0 whitespace-nowrap leading-relaxed">
                             <MathText text={getTheoremTabLabel(item.id, item.shortTitle)} />
                           </span>
                         </span>
-                        <span className="text-xs text-slate-500 truncate hidden sm:inline">
+                        <span className="text-xs text-slate-500 text-right hidden sm:inline truncate min-w-0">
                           {item.stageTitle}
                         </span>
                       </button>

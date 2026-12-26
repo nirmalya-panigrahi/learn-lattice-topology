@@ -139,7 +139,11 @@ export function UnimodularBasisViz() {
       }
       readouts={[
         {
-          label: 'Basis matrix U',
+          label: (
+            <>
+              Basis matrix <MathTex math="U" />
+            </>
+          ),
           math: `\\begin{pmatrix}${a} & ${b}\\\\ ${c} & ${d}\\end{pmatrix}`,
         },
         {
@@ -148,10 +152,14 @@ export function UnimodularBasisViz() {
           tone: info.valid ? 'good' : 'bad',
         },
         {
-          label: 'Spans full Z²?',
+          label: (
+            <>
+              Spans full <MathTex math="\mathbb{Z}^2" />?
+            </>
+          ),
           math: info.valid
             ? info.det === 1
-              ? '\\text{Yes } (SL_2(\\mathbb{Z}))'
+              ? '\\text{Yes } (\\mathrm{SL}_2(\\mathbb{Z}))'
               : '\\text{Yes } (\\text{reflected})'
             : info.det === 0
               ? '\\text{No (rank 1)}'

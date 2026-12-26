@@ -223,7 +223,7 @@ export function HallDualityViz() {
       </p>
       {selectedA !== null && (
         <div className="text-xs text-blue-700 bg-blue-50 px-3 py-2 rounded-lg">
-          Editing edges from <MathTex math={`a_${selectedA + 1}`} /> — tap any{' '}
+          Editing edges from <MathTex math={`a_{${selectedA + 1}}`} /> — tap any{' '}
           <MathTex math="b_j" /> node to toggle.
         </div>
       )}
@@ -232,7 +232,7 @@ export function HallDualityViz() {
 
   const witnessLatex =
     hall.deficiency > 0
-      ? `\\{${hall.witnessS.map((i) => `a_${i + 1}`).join(', ')}\\}`
+      ? `\\{${hall.witnessS.map((i) => `a_{${i + 1}}`).join(', ')}\\}`
       : '\\emptyset';
 
   return (

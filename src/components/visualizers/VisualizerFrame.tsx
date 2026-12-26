@@ -3,7 +3,7 @@ import type {ReactNode} from 'react';
 import {MathTex} from '../MathTex';
 
 export interface ReadoutItem {
-  label: string;
+  label: ReactNode;
   math: string;
   tone?: 'default' | 'good' | 'warn' | 'bad';
 }
@@ -88,7 +88,7 @@ export function VisualizerFrame({
 interface SliderControlProps {
   id: string;
   label: ReactNode;
-  valueLabel: string;
+  valueLabel: ReactNode;
   min: number;
   max: number;
   step?: number;
