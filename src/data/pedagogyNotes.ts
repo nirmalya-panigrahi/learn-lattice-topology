@@ -69,7 +69,7 @@ export const PEDAGOGY_NOTES: Record<string, PedagogyNote> = {
       title: 'Comparing Euler vs. the Crossing Lemma on $K_{12}$ and $K_{20}$',
       steps: [
         'On $K_{12}$ ($V = 12, E = 66$), $E \\ge 4V = 48$ holds, yet the lemma gives $\\frac{66^3}{64 \\cdot 12^2} \\approx 31.2$, which is weaker than Euler’s $66 - 30 = 36$!',
-        'Because the lemma grows like $E^3/V^2 \\sim V^4$ while Euler grows like $V^2$, the lemma overtakes Euler on $K_V$ once $V \\ge 15$.',
+        'Because the lemma grows like $E^3/V^2 \\sim V^4$ while Euler grows like $V^2$, the lemma already overtakes Euler on $K_V$ at $V \\ge 14$: on $K_{14}$ ($V = 14, E = 91$), it gives $\\frac{91^3}{64 \\cdot 14^2} \\approx 60.1$ vs. Euler’s $91 - 36 = 55$.',
         'Take $K_{20}$ ($V = 20, E = \\binom{20}{2} = 190$): clearly $E = 190 \\ge 4V = 80$.',
         'Euler gives only $\\operatorname{cr}(K_{20}) \\ge 190 - 54 = 136$, whereas the Crossing Lemma gives $\\frac{190^3}{64 \\cdot 20^2} \\approx 267.9$ — nearly double!',
       ],

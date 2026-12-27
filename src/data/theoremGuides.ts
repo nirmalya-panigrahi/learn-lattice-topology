@@ -132,7 +132,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Where Euler still wins ($K_{12}$ vs. $K_{20}$)',
         detail:
-          'Even when $E \\ge 4V$, the constant $\\frac{1}{64}$ means the lemma lags Euler on small dense graphs: on $K_{12}$ ($V=12, E=66$), $\\frac{66^3}{64\\cdot 144} \\approx 31.2 < 36$ (Euler). For $K_V$ with $V \\ge 15$, the lemma wins — on $K_{20}$ ($V=20, E=190$), it yields $267.9$ vs. Euler’s $136$.',
+          'Even when $E \\ge 4V$, the constant $\\frac{1}{64}$ means the lemma lags Euler on small dense graphs: on $K_{12}$ ($V=12, E=66$), $\\frac{66^3}{64\\cdot 144} \\approx 31.2 < 36$ (Euler). For $K_V$ with $V \\ge 14$, the lemma wins — on $K_{14}$ ($V=14, E=91$), it yields $60.1$ vs. Euler’s $55$; on $K_{20}$ ($V=20, E=190$), it yields $267.9$ vs. Euler’s $136$.',
       },
       {
         label: 'Minimal counterexample ($K_5$) & isolated vertices',
