@@ -220,7 +220,7 @@ const SPECIFIC_ANATOMIES: Record<string, AnatomyBlueprint> = {
         summaryLatex: 'Convexity + symmetry pull the nonzero lattice difference straight inside $K$.',
         steps: [
           {title: 'Double both points', bodyLatex: 'Since $x, y \\in \\frac{1}{2}K$, we have $2x \\in K$ and $2y \\in K$.'},
-          {title: 'Reflect & average', bodyLatex: 'By symmetry $-2y \\in K$, so the midpoint $\\frac{2x + (-2y)}{2} = x - y$ lies inside $K$!'},
+          {title: 'Reflect & average', bodyLatex: 'By symmetry $-2y \\in K$, so the midpoint $\\frac{2x + (-2y)}{2} = x - y$ lies inside $K$.'},
           {title: 'Equality case (compact $K$)', bodyLatex: 'Apply the strict case to $(1 + \\frac{1}{m})K$; since $2K$ holds only finitely many lattice points, one fixed $v \\in \\Lambda \\setminus \\{0\\}$ appears infinitely often and lies in closed $K$.'},
         ],
       },
@@ -261,10 +261,10 @@ const SPECIFIC_ANATOMIES: Record<string, AnatomyBlueprint> = {
         label: 'Unimodular cell',
         symbolLatex: 'bc - ad = 1',
         tone: 'amber',
-        summaryLatex: 'Adjacent Farey fractions leave zero extra lattice points in their triangle — and by central reflection, in the whole parallelogram.',
+        summaryLatex: 'Adjacent Farey fractions leave no extra lattice points in their triangle, and by central reflection, none in the whole parallelogram.',
         steps: [
           {title: 'Reflect across the midpoint', bodyLatex: 'The map $p \\mapsto v_1 + v_2 - p$ swaps the lower triangle $\\triangle(O, v_1, v_2)$ and upper triangle $\\triangle(v_1, v_2, v_1+v_2)$, so the closed parallelogram holds only its $4$ corners.'},
-          {title: 'Basis property (no Pick needed)', bodyLatex: 'Every $q \\in \\mathbb{Z}^2$ reduces mod $\\mathbb{Z}v_1 + \\mathbb{Z}v_2$ into the half-open parallelogram, which holds only $O$. So $\\{v_1, v_2\\}$ spans $\\mathbb{Z}^2$ and $bc - ad = 1$!'},
+          {title: 'Basis property (no Pick needed)', bodyLatex: 'Every $q \\in \\mathbb{Z}^2$ reduces mod $\\mathbb{Z}v_1 + \\mathbb{Z}v_2$ into the half-open parallelogram, which holds only $O$. So $\\{v_1, v_2\\}$ spans $\\mathbb{Z}^2$ and $bc - ad = 1$.'},
         ],
       },
       {
@@ -318,7 +318,7 @@ const SPECIFIC_ANATOMIES: Record<string, AnatomyBlueprint> = {
         summaryLatex: 'Subtracts the nearest integer multiple of $v_1$ from $v_2$.',
         steps: [
           {title: 'Band condition', bodyLatex: 'After $v_2 \\leftarrow v_2 - \\mu v_1$, the projection satisfies $|\\langle v_1, v_2 \\rangle| \\le \\frac{1}{2}\\|v_1\\|^2$.'},
-          {title: 'Keep looping if shorter', bodyLatex: 'If the new $v_2$ becomes shorter than $v_1$, swap and repeat!'},
+          {title: 'Keep looping if shorter', bodyLatex: 'If the new $v_2$ becomes shorter than $v_1$, swap and repeat.'},
         ],
       },
       {

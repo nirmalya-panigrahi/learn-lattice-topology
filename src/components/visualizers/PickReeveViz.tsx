@@ -283,7 +283,7 @@ export function PickReeveViz() {
               {
                 label: 'Validity',
                 math: stats.selfIntersecting
-                  ? '\\text{Self-intersecting (fails!)}'
+                  ? '\\text{Self-intersecting (fails)}'
                   : stats.matches
                     ? '\\text{Exact match}'
                     : '\\text{Mismatch}',
@@ -291,7 +291,7 @@ export function PickReeveViz() {
               },
             ]
           : [
-              {label: 'Lattice points', math: 'i = 0,\\; b = 4 \\text{ (fixed!)}'},
+              {label: 'Lattice points', math: 'i = 0,\\; b = 4 \\text{ (fixed)}'},
               {
                 label: (
                   <>

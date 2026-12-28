@@ -206,7 +206,7 @@ export function MinkowskiBodyViz() {
         {label: 'Threshold 2²·det', math: `4\\det(\\mathbb{Z}^2) = ${threshold}.00`},
         {
           label: 'Nonzero lattice pts',
-          math: `${witnesses.length} ${witnesses.length === 0 ? '\\text{ (none!)}' : '\\text{ found}'}`,
+          math: `${witnesses.length} ${witnesses.length === 0 ? '\\text{ (none)}' : '\\text{ found}'}`,
           tone: witnesses.length > 0 ? 'good' : 'bad',
         },
         {

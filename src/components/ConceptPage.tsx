@@ -44,7 +44,7 @@ export function ConceptPage({
   const trackLabel = theorem.track === 'graphs' ? 'Track 01 · Topology & Matching' : 'Track 02 · Lattice Geometry';
 
   return (
-    <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-8">
+    <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
       {/* Minimal math-formatted progressive tab bar within the active track */}
       {siblings.length > 1 && (
         <div
@@ -106,7 +106,7 @@ export function ConceptPage({
           <p className="text-sm text-slate-500">{theorem.stageTitle}</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl px-5 py-4">
+        <div className="border-t border-b border-slate-200 py-3.5">
           <MathTex math={guide.statementLatex} display className="text-slate-900" />
         </div>
 
@@ -119,7 +119,7 @@ export function ConceptPage({
               </p>
             </div>
 
-            <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl px-5 py-4 space-y-2.5">
+            <div className="border-t border-slate-200/80 pt-3.5 space-y-2.5">
               <h2 className="text-xs font-semibold text-slate-500">Reading the formula</h2>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm">
                 {pedagogy.symbols.map((sym) => (
@@ -175,7 +175,7 @@ export function ConceptPage({
               onClick={() => setTab(item.id)}
               className={`flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 tab === item.id
-                  ? 'bg-white text-slate-900 shadow-xs'
+                  ? 'bg-white text-slate-900'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -194,7 +194,7 @@ export function ConceptPage({
             />
 
             {pedagogy && (
-              <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+              <div className="border-t border-slate-200 pt-5 space-y-3">
                 <h2 className="text-sm font-semibold text-slate-900">
                   <MathText text={pedagogy.example.title} />
                 </h2>

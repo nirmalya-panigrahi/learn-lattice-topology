@@ -107,7 +107,7 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
       id: 'area-topo',
       index: 'Track 01',
       title: 'Topology & Matching',
-      summary: 'Start with flat graphs, see why some cannot avoid crossings, then pair two sets without bottlenecks.',
+      summary: 'Flat drawings, crossings, and bipartite matching.',
       count: graphTheorems.length,
       formula: 'V - E + F = 2 - 2g \\qquad \\nu(G) = \\tau(G)',
       graphic: <TopologyGraphic />,
@@ -119,7 +119,7 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
       id: 'area-lattice',
       index: 'Track 02',
       title: 'Lattice Geometry',
-      summary: 'Start with grid moves, short bases, and disk packing, explore fractions and area counts, and finish with Minkowski’s geometry of numbers.',
+      summary: 'Bases, packing, Farey fractions, Pick’s theorem, and Minkowski bounds.',
       count: latticeTheorems.length,
       formula: '\\operatorname{vol}(K) \\ge 2^n \\det(\\Lambda)',
       graphic: <LatticeGraphic />,
@@ -130,13 +130,13 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
-      <header className="max-w-2xl space-y-3">
-        <h1 className="font-[var(--font-display)] text-3xl sm:text-5xl font-semibold tracking-tight text-slate-900 leading-tight">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-10">
+      <header className="max-w-2xl space-y-2">
+        <h1 className="font-[var(--font-display)] text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
           Lemma & Lattice
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-          Two step-by-step visual tracks for IMO & INMO math. Read the basic terms below, then follow either path in order—one central idea per page.
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Two visual tracks for IMO and INMO math. One central concept per page.
         </p>
       </header>
 
@@ -167,7 +167,7 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
 
                 <p className="text-sm text-slate-600 leading-relaxed">{area.summary}</p>
 
-                <div className="py-2.5 px-3 bg-slate-50 rounded-lg text-slate-900">
+                <div className="py-2 border-t border-b border-slate-100 text-slate-900">
                   <MathTex math={area.formula} display />
                 </div>
 
@@ -211,15 +211,10 @@ export function HeroLanding({theorems, onSelectTheorem}: HeroLandingProps) {
       </section>
 
       {/* Friendly Foundational Terms Glossary */}
-      <section aria-label="Basic terms explained" className="space-y-6 pt-4 border-t border-slate-200">
-        <div className="max-w-2xl space-y-1.5">
-          <h2 className="font-[var(--font-display)] text-2xl font-semibold text-slate-900">
-            Before you start: basic terms
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            New to Olympiad notation? Here is what the core symbols and words mean in plain English.
-          </p>
-        </div>
+      <section aria-label="Basic terms explained" className="space-y-5 pt-6 border-t border-slate-200">
+        <h2 className="font-[var(--font-display)] text-2xl font-semibold text-slate-900">
+          Before you start: basic terms
+        </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {BASIC_TERMS_BY_TRACK.map((group) => (

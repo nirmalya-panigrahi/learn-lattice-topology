@@ -227,7 +227,7 @@ export function KuratowskiViz() {
       />
       <p className="text-xs text-slate-500 leading-relaxed">
         {mode === 'petersen'
-          ? 'Petersen is 3-regular, so it has no K₅ subdivision. Highlight the 5 colored spoke edges and contract them to reveal a K₅ minor!'
+          ? 'Petersen is 3-regular, so it has no K₅ subdivision. Highlight the 5 colored spoke edges and contract them to reveal a K₅ minor.'
           : mode === 'k5'
             ? 'Every vertex has degree 4; deleting any single edge makes K₅ planar.'
             : 'Every vertex has degree 3 split into 3 + 3 bipartite branch sets.'}

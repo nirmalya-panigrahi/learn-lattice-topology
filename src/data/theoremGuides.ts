@@ -62,7 +62,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Minimal false alarm',
         detail:
-          'Testing $E \\le 3V - 6$ on $K_{3,3}$ gives $9 \\le 12$, which looks harmless! Because $K_{3,3}$ is bipartite ($r = 4$), the sharp bound is $E \\le 2V - 4 = 8$, which $9 > 8$ cleanly violates.',
+          'Testing $E \\le 3V - 6$ on $K_{3,3}$ gives $9 \\le 12$, which gives no contradiction. Because $K_{3,3}$ is bipartite ($r = 4$), the sharp bound is $E \\le 2V - 4 = 8$, which $9 > 8$ violates.',
       },
     ],
     useCasesLatex: [
@@ -132,7 +132,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Where Euler still wins ($K_{12}$ vs. $K_{20}$)',
         detail:
-          'Even when $E \\ge 4V$, the constant $\\frac{1}{64}$ means the lemma lags Euler on small dense graphs: on $K_{12}$ ($V=12, E=66$), $\\frac{66^3}{64\\cdot 144} \\approx 31.2 < 36$ (Euler). For $K_V$ with $V \\ge 14$, the lemma wins — on $K_{14}$ ($V=14, E=91$), it yields $60.1$ vs. Euler’s $55$; on $K_{20}$ ($V=20, E=190$), it yields $267.9$ vs. Euler’s $136$.',
+          'Even when $E \\ge 4V$, the constant $\\frac{1}{64}$ means the lemma lags Euler on small dense graphs: on $K_{12}$ ($V=12, E=66$), $\\frac{66^3}{64\\cdot 144} \\approx 31.2 < 36$ (Euler). For $K_V$ with $V \\ge 14$, the lemma wins: on $K_{14}$ ($V=14, E=91$), it yields $60.1$ vs. Euler’s $55$; on $K_{20}$ ($V=20, E=190$), it yields $267.9$ vs. Euler’s $136$.',
       },
       {
         label: 'Minimal counterexample ($K_5$) & isolated vertices',
@@ -157,7 +157,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       'G \\text{ is planar} \\iff G \\text{ contains no subdivision (or minor) of } K_5 \\text{ or } K_{3,3}',
     plainSummary:
-      'Non-planarity is never mysterious: every single non-planar graph secretly hides either a stretched $K_5$ or a stretched $K_{3,3}$ inside it (Kuratowski), or collapses to one by merging edges (Wagner).',
+      'Every non-planar graph contains a subdivision of $K_5$ or $K_{3,3}$ (Kuratowski), or equivalently a minor of $K_5$ or $K_{3,3}$ (Wagner).',
     conceptBreakdown: [
       {
         term: 'Subdivision (topological minor)',
@@ -185,11 +185,11 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
       {
         title: 'Proved direction: subdivisions and minors preserve planarity',
-        body: 'Adding degree-$2$ vertices along edges leaves the drawn curves unchanged, and deleting/contracting edges in a planar drawing keeps it planar. Contrapositively, any graph containing a $K_5$ or $K_{3,3}$ subdivision or minor MUST be non-planar.',
+        body: 'Adding degree-$2$ vertices along edges leaves the drawn curves unchanged, and deleting/contracting edges in a planar drawing keeps it planar. Contrapositively, any graph containing a $K_5$ or $K_{3,3}$ subdivision or minor must be non-planar.',
       },
       {
-        title: 'Converse (cited theorem — not proved here)',
-        body: 'The deep converse — that every non-planar finite graph contains a $K_5$ or $K_{3,3}$ subdivision (Kuratowski, 1930), or equivalently a $K_5$ or $K_{3,3}$ minor (Wagner, 1937) — is cited without proof.',
+        title: 'Converse (cited theorem, not proved here)',
+        body: 'The converse, that every non-planar finite graph contains a $K_5$ or $K_{3,3}$ subdivision (Kuratowski, 1930), or equivalently a $K_5$ or $K_{3,3}$ minor (Wagner, 1937), is cited without proof.',
       },
     ],
     invariantsLatex: [
@@ -220,7 +220,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     ],
     pitfallsLatex: [
       'Confusing topological minors (only degree-$2$ smoothing) with general minors (arbitrary edge contractions).',
-      'Thinking a graph with maximum degree $3$ cannot be non-planar — $K_{3,3}$ and Petersen both have maximum degree $3$!',
+      'Thinking a graph with maximum degree $3$ must be planar; $K_{3,3}$ and Petersen both have maximum degree $3$.',
     ],
   },
 
@@ -305,7 +305,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\begin{gathered} \\underbrace{\\nu(G) = \\tau(G)}_{\\text{bipartite (König)}} \\\\[0.55em] \\underbrace{\\alpha(G) + \\tau(G) = n,\\qquad \\nu(G) + \\beta(G) = n}_{\\text{Gallai (no isolated vertices)}} \\end{gathered}',
     plainSummary:
-      'In bipartite graphs, the maximum number of disjoint edges ($\\nu$) equals the minimum number of vertices touching every edge ($\\tau$). In ALL finite graphs, $\\alpha(G) + \\tau(G) = n$; if there are no isolated vertices, $\\nu(G) + \\beta(G) = n$ also holds.',
+      'In bipartite graphs, the maximum number of disjoint edges ($\\nu$) equals the minimum number of vertices touching every edge ($\\tau$). In all finite graphs, $\\alpha(G) + \\tau(G) = n$; if there are no isolated vertices, $\\nu(G) + \\beta(G) = n$ also holds.',
     conceptBreakdown: [
       {
         term: 'Matching $\\nu(G)$ vs. Vertex Cover $\\tau(G)$',
@@ -323,7 +323,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Odd-cycle obstruction',
         latex: 'C_3:\\; \\nu = 1,\\; \\tau = 2 \\;\\;(\\text{gap} = 1)',
         explanation:
-          'Odd cycles break König’s equality ($\\nu < \\tau$), while Gallai’s identities $\\alpha + \\tau = n$ and $\\nu + \\beta = n$ continue to hold. Note that $\\alpha + \\beta = n$ holds for bipartite graphs without isolated vertices (since $\\nu = \\tau$), NOT for general graphs — e.g., $K_4$ has $\\alpha = 1, \\beta = 2$ ($1 + 2 = 3 \\ne 4$).',
+          'Odd cycles break König’s equality ($\\nu < \\tau$), while Gallai’s identities $\\alpha + \\tau = n$ and $\\nu + \\beta = n$ continue to hold. Note that $\\alpha + \\beta = n$ holds for bipartite graphs without isolated vertices (since $\\nu = \\tau$), not for general graphs: for example, $K_4$ has $\\alpha = 1, \\beta = 2$ ($1 + 2 = 3 \\ne 4$).',
       },
     ],
     proofSteps: [
@@ -349,7 +349,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Bipartite equality',
         detail:
-          'On $C_4$, trees, and grid graphs, $\\nu(G) = \\tau(G)$ exactly — and therefore $\\alpha(G) + \\beta(G) = n$ holds simultaneously.',
+          'On $C_4$, trees, and grid graphs, $\\nu(G) = \\tau(G)$ holds, and therefore $\\alpha(G) + \\beta(G) = n$ holds simultaneously.',
       },
       {
         label: 'Odd cycle gap',
@@ -379,7 +379,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\operatorname{vol}(S) > \\det(\\Lambda) \\quad\\Longrightarrow\\quad \\exists\\, x \\ne y \\in S \\text{ with } x - y \\in \\Lambda \\setminus \\{0\\}',
     plainSummary:
-      'It is the continuous Pigeonhole Principle! If you slice a shape $S$ along the lattice grid and stack every tile into one fundamental box $F$, total area strictly larger than $\\operatorname{vol}(F)$ forces two points to land right on top of each other.',
+      'This is the continuous Pigeonhole Principle. Slice a set $S$ along lattice translates of a fundamental cell $F$ and shift each piece into $F$. Total volume strictly larger than $\\operatorname{vol}(F)$ forces two distinct points of $S$ to overlap in $F$.',
     conceptBreakdown: [
       {
         term: 'Lattice covolume $\\det(\\Lambda)$',
@@ -397,7 +397,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Collision pair $x - y \\in \\Lambda$',
         latex: 'x - v_1 = y - v_2 \\implies x - y = v_1 - v_2 \\in \\Lambda',
         explanation:
-          'Two distinct original points $x \\in S$ and $y \\in S$ that fold to the exact same spot inside $F$ differ by a nonzero lattice vector!',
+          'Two distinct original points $x \\in S$ and $y \\in S$ that map to the same spot inside $F$ differ by a nonzero lattice vector.',
       },
     ],
     proofSteps: [
@@ -423,12 +423,12 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Exact equality $\\operatorname{vol}(S) = \\det(\\Lambda)$',
         detail:
-          'Strict inequality matters! A single half-open fundamental cell $F = [0, 1)^2$ has area exactly $1 = \\det(\\mathbb{Z}^2)$ yet contains NO two distinct points differing by a nonzero integer vector.',
+          'Strict inequality matters: the half-open cell $F = [0, 1)^2$ has area $1 = \\det(\\mathbb{Z}^2)$ yet contains no two distinct points differing by a nonzero integer vector.',
       },
       {
         label: 'Thin or disconnected sets',
         detail:
-          'Blichfeldt does not require $S$ to be connected, convex, or symmetric — even scattered dust with total measure $> \\det(\\Lambda)$ forces a lattice difference.',
+          'Blichfeldt does not require $S$ to be connected, convex, or symmetric; even a scattered set with measure $> \\det(\\Lambda)$ forces a lattice difference.',
       },
       {
         label: '3D slab example',
@@ -441,7 +441,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       'Upper-bounding the density of subsets of $\\mathbb{R}^n$ that avoid a forbidden difference set.',
     ],
     pitfallsLatex: [
-      'Assuming the nonzero lattice vector $x - y$ itself must lie inside $S$ (you need Minkowski’s extra symmetry step for that!).',
+      'Assuming the nonzero lattice vector $x - y$ itself must lie inside $S$ (that requires Minkowski’s symmetry step).',
       'Dropping the strict inequality $>$ when applying the standard statement.',
     ],
   },
@@ -453,7 +453,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\begin{gathered} \\delta_{\\text{lattice}}(\\text{disks in } \\mathbb{R}^2) \\le \\frac{\\pi}{2\\sqrt{3}} \\approx 0.9069 \\\\[0.35em] \\text{\\small(general packings: cited theorem)} \\end{gathered}',
     plainSummary:
-      'Among all lattice packings of congruent disks in $\\mathbb{R}^2$, the hexagonal honeycomb lattice achieves the exact maximum density $\\frac{\\pi}{2\\sqrt{3}} \\approx 90.69\\%$ — proved completely below via Gauss reduction. The stronger theorem that no non-lattice packing beats $\\frac{\\pi}{2\\sqrt{3}}$ (Thue, 1892/1910; first complete proof by Fejes Tóth, 1940) is cited, not proved here.',
+      'Among all lattice packings of congruent disks in $\\mathbb{R}^2$, the hexagonal lattice achieves the maximum density $\\frac{\\pi}{2\\sqrt{3}} \\approx 90.69\\%$, proved below via Gauss reduction. The stronger theorem that no non-lattice packing beats $\\frac{\\pi}{2\\sqrt{3}}$ (Thue, 1892/1910; first complete proof by Fejes Tóth, 1940) is cited, not proved here.',
     conceptBreakdown: [
       {
         term: 'Packing density $\\delta$',
@@ -497,7 +497,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Square lattice $\\mathbb{Z}^2$',
         detail:
-          'At $\\theta = 90^\\circ$, density drops to $\\frac{\\pi}{4} \\approx 0.7854$ — leaving over $21\\%$ empty space.',
+          'At $\\theta = 90^\\circ$, density drops to $\\frac{\\pi}{4} \\approx 0.7854$, leaving over $21\\%$ empty space.',
       },
       {
         label: 'Overlapping boundary',
@@ -527,7 +527,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\begin{gathered} K \\text{ compact, convex, } (-K = K),\\; \\operatorname{vol}(K) \\ge 2^n \\det(\\Lambda) \\\\[0.35em] \\Longrightarrow\\; K \\cap (\\Lambda \\setminus \\{0\\}) \\ne \\emptyset \\end{gathered}',
     plainSummary:
-      'Shrink a symmetric convex body $K$ by half so its volume beats $\\det(\\Lambda)$. Blichfeldt gives two distinct points $x, y \\in \\frac{1}{2}K$ differing by a nonzero lattice vector; symmetry and convexity snap $x - y$ straight into $K$! A compactness limit handles exact equality.',
+      'Shrink a symmetric convex body $K$ by half so its volume exceeds $\\det(\\Lambda)$. Blichfeldt gives two distinct points $x, y \\in \\frac{1}{2}K$ differing by a nonzero lattice vector; symmetry and convexity place $x - y$ inside $K$. A compactness limit handles exact equality.',
     conceptBreakdown: [
       {
         term: 'Central symmetry ($-K = K$)',
@@ -539,7 +539,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Midpoint convexity',
         latex: 'x, y \\in \\tfrac{1}{2}K \\implies 2x, -2y \\in K \\implies x - y = \\tfrac{(2x) + (-2y)}{2} \\in K',
         explanation:
-          'The whole magic trick of Minkowski’s theorem! Rescaling $K$ by $\\frac{1}{2}$ shrinks its volume by $\\frac{1}{2^n}$, which is exactly where the factor $2^n$ comes from.',
+          'Rescaling $K$ by $\\frac{1}{2}$ shrinks its volume by $\\frac{1}{2^n}$, which produces the factor $2^n$.',
       },
       {
         term: 'Compactness (closed boundary)',
@@ -571,12 +571,12 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Open boundary counterexample',
         detail:
-          'Toggle to Open at $t = 1$ with the square shape: $K = (-1, 1)^2$ has area $4 = 2^2 \\det(\\mathbb{Z}^2)$, yet contains ZERO nonzero lattice points.',
+          'Toggle to Open at $t = 1$ with the square shape: $K = (-1, 1)^2$ has area $4 = 2^2 \\det(\\mathbb{Z}^2)$, yet contains no nonzero lattice points.',
       },
       {
         label: 'Missing central symmetry',
         detail:
-          'Shift the center to $(0.5, 0)$ — the vertical strip $[0.1, 0.9] \\times [-625, 625]$ has area $1000$ and is convex, yet sits strictly between vertical lattice lines $x = 0$ and $x = 1$ and avoids every point of $\\mathbb{Z}^2$!',
+          'Shift the center to $(0.5, 0)$: the vertical strip $[0.1, 0.9] \\times [-625, 625]$ has area $1000$ and is convex, yet sits strictly between $x = 0$ and $x = 1$ and avoids every point of $\\mathbb{Z}^2$.',
       },
       {
         label: 'Higher dimensions ($2^n$ growth)',
@@ -601,7 +601,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\prod_{i=1}^{n} c_i \\ge |\\det(L)| \\quad\\Longrightarrow\\quad \\exists\\, x \\in \\mathbb{Z}^n \\setminus \\{0\\} :\\; |L_i(x)| \\le c_i \\;\\forall i',
     plainSummary:
-      'Instead of asking for a lattice point inside a circle or square, you can ask for an integer vector that makes several linear expressions small simultaneously. Only the product $c_1 c_2 \\cdots c_n$ matters — not the individual sizes!',
+      'Finds a nonzero integer vector that makes several linear expressions small simultaneously. Only the product $c_1 c_2 \\cdots c_n$ matters, not the individual bounds.',
     conceptBreakdown: [
       {
         term: 'Linear form $L_i(x)$',
@@ -619,7 +619,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Why $2^n$ cancels cleanly',
         latex: '\\frac{2^n \\prod c_i}{|\\det(L)|} \\ge 2^n \\iff \\prod c_i \\ge |\\det(L)|',
         explanation:
-          'Plugging the parallelogram’s volume straight into Minkowski’s Convex Body Theorem cancels $2^n$ from both sides!',
+          'Substituting the parallelogram’s volume into Minkowski’s Convex Body Theorem cancels $2^n$ from both sides.',
       },
     ],
     proofSteps: [
@@ -650,7 +650,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Dirichlet’s approximation theorem (strict + $x \\ne 0$)',
         detail:
-          'For integer $N \\ge 1$, pick any $0 < \\varepsilon < 1$ and apply Minkowski to $L_1 = \\alpha x - y$, $L_2 = x$ ($|\\det(L)| = 1$) with $c_1 = \\frac{1}{N+\\varepsilon}$ and $c_2 = N + \\varepsilon$ (so $c_1 c_2 = 1$). We get $(x, y) \\in \\mathbb{Z}^2 \\setminus \\{(0,0)\\}$ with $|x| \\le N + \\varepsilon \\implies |x| \\le N$ (since $x \\in \\mathbb{Z}$), and $|\\alpha x - y| \\le \\frac{1}{N+\\varepsilon} < \\frac{1}{N}$. If $x = 0$, then $|y| < 1/N \\le 1$ forces $y = 0$, contradiction! Negating $(x, y)$ if needed gives $1 \\le x \\le N$ with $|\\alpha x - y| < 1/N$.',
+          'For integer $N \\ge 1$, pick any $0 < \\varepsilon < 1$ and apply Minkowski to $L_1 = \\alpha x - y$, $L_2 = x$ ($|\\det(L)| = 1$) with $c_1 = \\frac{1}{N+\\varepsilon}$ and $c_2 = N + \\varepsilon$ (so $c_1 c_2 = 1$). We get $(x, y) \\in \\mathbb{Z}^2 \\setminus \\{(0,0)\\}$ with $|x| \\le N + \\varepsilon \\implies |x| \\le N$ (since $x \\in \\mathbb{Z}$), and $|\\alpha x - y| \\le \\frac{1}{N+\\varepsilon} < \\frac{1}{N}$. If $x = 0$, then $|y| < 1/N \\le 1$ forces $y = 0$, a contradiction. Negating $(x, y)$ if needed gives $1 \\le x \\le N$ with $|\\alpha x - y| < 1/N$.',
       },
       {
         label: 'Boundary hits',
@@ -675,7 +675,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\frac{a}{b} < \\frac{c}{d} \\text{ adjacent in } F_N \\;\\Longrightarrow\\; bc - ad = 1 \\iff \\left|\\det\\begin{pmatrix}b & d\\\\ a & c\\end{pmatrix}\\right| = 1',
     plainSummary:
-      'Every reduced fraction $a/b$ corresponds to a lattice point $(b, a)$ directly visible from the origin. Two neighbors in a Farey sequence always span a lattice triangle of exact area $\\frac{1}{2}$ — with zero points hiding inside!',
+      'Each reduced fraction $a/b$ corresponds to a lattice point $(b, a)$ visible from the origin. Adjacent fractions in a Farey sequence span a lattice triangle of area $\\frac{1}{2}$ with no extra lattice points inside.',
     conceptBreakdown: [
       {
         term: 'Primitive / visible vector',
@@ -693,7 +693,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Mediant = vector sum',
         latex: '\\frac{a}{b} \\oplus \\frac{c}{d} = \\frac{a + c}{b + d} \\;\\longleftrightarrow\\; v_1 + v_2',
         explanation:
-          'The very first new fraction to appear between $\\frac{a}{b}$ and $\\frac{c}{d}$ sits at the far corner $v_1 + v_2$ of their fundamental parallelogram!',
+          'The first new fraction to appear between $\\frac{a}{b}$ and $\\frac{c}{d}$ lies at the corner $v_1 + v_2$ of their fundamental parallelogram.',
       },
     ],
     proofSteps: [
@@ -703,11 +703,11 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
       {
         title: 'Reflect the triangle to prove the whole parallelogram is empty',
-        body: 'Consider the central reflection $p \\mapsto v_1 + v_2 - p$ across the midpoint $\\frac{v_1 + v_2}{2}$. This bijection sends lattice points to lattice points and maps the upper triangle $\\triangle(v_1, v_2, v_1 + v_2)$ onto $\\triangle(O, v_1, v_2)$. Because the first triangle holds no lattice points other than its corners, the closed parallelogram $P = \\{sv_1 + tv_2 : 0 \\le s, t \\le 1\\}$ holds no lattice points other than its four corners!',
+        body: 'Consider the central reflection $p \\mapsto v_1 + v_2 - p$ across the midpoint $\\frac{v_1 + v_2}{2}$. This bijection sends lattice points to lattice points and maps the upper triangle $\\triangle(v_1, v_2, v_1 + v_2)$ onto $\\triangle(O, v_1, v_2)$. Because the first triangle holds no lattice points other than its corners, the closed parallelogram $P = \\{sv_1 + tv_2 : 0 \\le s, t \\le 1\\}$ holds no lattice points other than its four corners.',
       },
       {
         title: 'Conclude $\\{v_1, v_2\\}$ is a $\\mathbb{Z}$-basis so $bc - ad = 1$',
-        body: 'Take any $q \\in \\mathbb{Z}^2$, write $q = \\alpha v_1 + \\beta v_2$ with $\\alpha, \\beta \\in \\mathbb{R}$, and subtract $\\lfloor \\alpha \\rfloor v_1 + \\lfloor \\beta \\rfloor v_2 \\in \\mathbb{Z}^2$. The remainder lies in the half-open parallelogram $\\{sv_1 + tv_2 : 0 \\le s, t < 1\\} \\cap \\mathbb{Z}^2 = \\{O\\}$, so $\\alpha, \\beta \\in \\mathbb{Z}$! Thus $\\{v_1, v_2\\}$ generates $\\mathbb{Z}^2$, giving $bc - ad = |\\det([v_1, v_2])| = 1$ (without needing Pick’s theorem).',
+        body: 'Take any $q \\in \\mathbb{Z}^2$, write $q = \\alpha v_1 + \\beta v_2$ with $\\alpha, \\beta \\in \\mathbb{R}$, and subtract $\\lfloor \\alpha \\rfloor v_1 + \\lfloor \\beta \\rfloor v_2 \\in \\mathbb{Z}^2$. The remainder lies in the half-open parallelogram $\\{sv_1 + tv_2 : 0 \\le s, t < 1\\} \\cap \\mathbb{Z}^2 = \\{O\\}$, so $\\alpha, \\beta \\in \\mathbb{Z}$. Thus $\\{v_1, v_2\\}$ generates $\\mathbb{Z}^2$, giving $bc - ad = |\\det([v_1, v_2])| = 1$ (without needing Pick’s theorem).',
       },
     ],
     invariantsLatex: [
@@ -729,7 +729,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Coprime does NOT mean basis',
         detail:
-          'Both $(2, 1)$ and $(1, 2)$ are individually primitive ($\\gcd = 1$), yet $|\\det| = |4 - 1| = 3 \\ne 1$, so they only generate a sublattice of index $3$!',
+          'Both $(2, 1)$ and $(1, 2)$ are individually primitive ($\\gcd = 1$), yet $|\\det| = |4 - 1| = 3 \\ne 1$, so they generate a sublattice of index $3$.',
       },
     ],
     useCasesLatex: [
@@ -749,7 +749,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\begin{gathered} C\\!\\left(\\frac{p}{q}\\right):\\; \\text{center} = \\left(\\frac{p}{q},\\, \\frac{1}{2q^2}\\right),\\; r = \\frac{1}{2q^2} \\\\[0.4em] \\text{tangent} \\iff |p_1 q_2 - p_2 q_1| = 1 \\end{gathered}',
     plainSummary:
-      'Rest a tiny circle above every reduced fraction $p/q$ with radius $\\frac{1}{2q^2}$. Miraculously, no two Ford circles ever overlap — and they kiss each other at a single point precisely when their fractions are Farey neighbors!',
+      'Place a circle above each reduced fraction $p/q$ with radius $\\frac{1}{2q^2}$. No two distinct Ford circles overlap, and two circles are tangent iff their fractions are Farey neighbors.',
     conceptBreakdown: [
       {
         term: 'Center & radius scaling',
@@ -761,7 +761,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Distance test for tangency',
         latex: 'd^2 - (r_1 + r_2)^2 = \\frac{(p_1 q_2 - p_2 q_1)^2 - 1}{q_1^2 q_2^2} \\ge 0',
         explanation:
-          'Algebraically, the gap between two reduced fractions’ circles simplifies to $(p_1 q_2 - p_2 q_1)^2 - 1$. Since $p_1 q_2 - p_2 q_1$ is a nonzero integer, the gap is NEVER negative and equals $0$ iff $|p_1 q_2 - p_2 q_1| = 1$!',
+          'The gap between two distinct reduced fractions’ circles simplifies to $(p_1 q_2 - p_2 q_1)^2 - 1$. Since $p_1 q_2 - p_2 q_1$ is a nonzero integer, the gap is never negative and equals $0$ iff $|p_1 q_2 - p_2 q_1| = 1$.',
       },
       {
         term: 'Approximating an irrational $\\alpha$',
@@ -811,7 +811,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       'Bounding denominators of close rational approximations in Olympiad number theory.',
     ],
     pitfallsLatex: [
-      'Forgetting the factor of $\\frac{1}{2}$ in the radius (using $1/q^2$ instead of $1/(2q^2)$ causes circles to overlap!).',
+      'Forgetting the factor of $\\frac{1}{2}$ in the radius (using $1/q^2$ instead of $1/(2q^2)$ causes circles to overlap).',
       'Testing tangency $|p_1 q_2 - p_2 q_1| = 1$ without first reducing both fractions.',
     ],
   },
@@ -823,7 +823,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\begin{gathered} A = i + \\frac{b}{2} - 1 \\quad(\\text{simple polygons in } \\mathbb{R}^2) \\\\[0.4em] \\operatorname{Vol}(T_k) = \\frac{k}{6} \\quad (k \\in \\mathbb{Z}_{\\ge 1}) \\end{gathered}',
     plainSummary:
-      'In 2D, Pick’s formula computes area from just interior ($i$) and boundary ($b$) lattice points — but ONLY for simple polygons without holes. In 3D, the Reeve tetrahedron $T_k$ destroys any similar formula completely!',
+      'In 2D, Pick’s formula computes area from interior ($i$) and boundary ($b$) lattice points for simple polygons without holes. In 3D, the Reeve tetrahedron $T_k$ rules out any analogue.',
     conceptBreakdown: [
       {
         term: 'Boundary count $b$ via $\\gcd$',
@@ -841,7 +841,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Reeve tetrahedron $T_k$ in $\\mathbb{R}^3$',
         latex: 'T_k = \\operatorname{conv}\\{(0,0,0), (1,0,0), (0,1,0), (1,1,k)\\}',
         explanation:
-          'For every integer $k \\ge 1$, the height grows to $k$ so $\\operatorname{Vol}(T_k) = \\frac{1}{6} \\cdot 1 \\cdot 1 \\cdot k = \\frac{k}{6} \\to \\infty$, yet its ONLY lattice points are still the $4$ corners ($i = 0, b = 4$)!',
+          'For every integer $k \\ge 1$, $\\operatorname{Vol}(T_k) = \\frac{1}{6} \\cdot 1 \\cdot 1 \\cdot k = \\frac{k}{6} \\to \\infty$, yet its only lattice points are the $4$ corners ($i = 0, b = 4$).',
       },
     ],
     proofSteps: [
@@ -854,14 +854,14 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         body: 'With $T$ triangles, $b$ boundary edges, and $V = i + b$, double-counting gives $3T + b = 2E$. Substituting into $V - E + (T + 1) = 2$ gives $T = 2i + b - 2$, so $A = \\frac{T}{2} = i + \\frac{b}{2} - 1$.',
       },
       {
-        title: 'Why 3D fails catastrophically',
-        body: 'In $T_k$, every point has $0 \\le x, y \\le 1$ and $x + y \\le 1 + z/k$. Testing all four integer corners $(x, y) \\in \\{0, 1\\}^2$ shows NO interior or face lattice points ever appear, even at $k = 1000$!',
+        title: 'Why 3D fails',
+        body: 'In $T_k$, every point has $0 \\le x, y \\le 1$ and $x + y \\le 1 + z/k$. Testing all four integer pairs $(x, y) \\in \\{0, 1\\}^2$ shows no interior or face lattice points exist for any $k \\ge 1$.',
       },
     ],
     invariantsLatex: [
       '2D Pick formula: $A = i + \\frac{b}{2} - 1$',
       'Slanted edge lattice steps: $\\gcd(\\Delta x, \\Delta y)$',
-      'Reeve tetrahedron: $i = 0,\\; b = 4$ for ALL $k \\ge 1$, while $\\operatorname{Vol}(T_k) = \\frac{k}{6}$',
+      'Reeve tetrahedron: $i = 0,\\; b = 4$ for all $k \\ge 1$, while $\\operatorname{Vol}(T_k) = \\frac{k}{6}$',
     ],
     limitsLatex: [
       {
@@ -897,13 +897,13 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\Lambda(B\\,U) = \\Lambda(B) \\iff U \\in \\mathrm{GL}_n(\\mathbb{Z}) \\iff |\\det(U)| = 1',
     plainSummary:
-      'A lattice has infinitely many bases, all linked by integer matrices with determinant $\\pm 1$. Elementary integer shears bend the grid cell wildly while keeping its exact area and every single lattice point unchanged!',
+      'A lattice has infinitely many bases, all linked by integer matrices with determinant $\\pm 1$. Elementary integer shears change the cell shape while preserving its area and lattice.',
     conceptBreakdown: [
       {
         term: 'Unimodular matrix $U \\in \\mathrm{GL}_n(\\mathbb{Z})$',
         latex: 'U \\in \\mathbb{Z}^{n \\times n},\\quad \\det(U) = \\pm 1',
         explanation:
-          'If $\\det(U) = \\pm 1$, then $U^{-1} = \\frac{\\operatorname{adj}(U)}{\\det(U)}$ also has pure integer entries! That means every old basis vector is still an integer combination of the new ones.',
+          'If $\\det(U) = \\pm 1$, then $U^{-1} = \\frac{\\operatorname{adj}(U)}{\\det(U)}$ also has integer entries, so every old basis vector is an integer combination of the new ones.',
       },
       {
         term: 'Orientation: $\\mathrm{SL}_n(\\mathbb{Z})$ vs $\\mathrm{GL}_n(\\mathbb{Z})$',
@@ -915,7 +915,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'Sublattice index $|\\det(U)|$',
         latex: '[\\Lambda : \\Lambda(BU)] = |\\det(U)|',
         explanation:
-          'When $|\\det(U)| = 2$, the new vectors only hit HALF of the dots in $\\mathbb{Z}^2$ (a coarser sublattice of index $2$).',
+          'When $|\\det(U)| = 2$, the new vectors hit half of the points in $\\mathbb{Z}^2$ (a sublattice of index $2$).',
       },
     ],
     proofSteps: [
@@ -929,7 +929,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
       {
         title: 'Elementary shears generate $\\mathrm{SL}_2(\\mathbb{Z})$',
-        body: 'Every change of basis is just a sequence of shears $v_i \\leftarrow v_i \\pm v_j$ (which slide one tip parallel to the other vector, preserving area!).',
+        body: 'Every change of basis is a sequence of shears $v_i \\leftarrow v_i \\pm v_j$, each preserving area.',
       },
     ],
     invariantsLatex: [
@@ -941,7 +941,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Index-2 sublattice ($\\det = 2$)',
         detail:
-          'Basis $(2, 0)$ and $(0, 1)$ skips every odd $x$-coordinate — its fundamental cell has area $2$, so it only covers half of $\\mathbb{Z}^2$.',
+          'Basis $(2, 0)$ and $(0, 1)$ skips every odd $x$-coordinate; its fundamental cell has area $2$, covering half of $\\mathbb{Z}^2$.',
       },
       {
         label: 'Rank collapse ($\\det = 0$)',
@@ -951,7 +951,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       {
         label: 'Shear ≠ rotation',
         detail:
-          'A unimodular basis does NOT need to be perpendicular! Skewed bases like $(1, 0)$ and $(4, 1)$ still span all of $\\mathbb{Z}^2$.',
+          'A unimodular basis need not be perpendicular. Skewed bases like $(1, 0)$ and $(4, 1)$ still span all of $\\mathbb{Z}^2$.',
       },
     ],
     useCasesLatex: [
@@ -971,7 +971,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
     statementLatex:
       '\\begin{gathered} \\|v_1\\| \\le \\|v_2\\| \\quad\\text{and}\\quad |\\langle v_1, v_2 \\rangle| \\le \\frac{\\|v_1\\|^2}{2} \\\\[0.35em] \\bigl(60^\\circ \\le \\varphi \\le 120^\\circ\\bigr) \\end{gathered}',
     plainSummary:
-      'The 2D Euclidean algorithm for vectors! Repeatedly swap so $v_1$ is shorter, then subtract the nearest integer multiple of $v_1$ from $v_2$. When you stop, the angle between them sits inside $[60^\\circ, 120^\\circ]$ and $v_1$ is GUARANTEED to be the shortest nonzero vector in the entire lattice.',
+      'The 2D Euclidean algorithm for vectors. Repeatedly swap so $v_1$ is shorter, then subtract the nearest integer multiple of $v_1$ from $v_2$. At termination, the angle lies in $[60^\\circ, 120^\\circ]$ and $v_1$ is a shortest nonzero lattice vector.',
     conceptBreakdown: [
       {
         term: 'Projection multiplier $\\mu$',
@@ -983,7 +983,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
         term: 'The $[60^\\circ, 120^\\circ]$ cone',
         latex: '|\\cos\\varphi| = \\frac{|\\langle v_1, v_2 \\rangle|}{\\|v_1\\|\\,\\|v_2\\|} \\le \\frac{\\|v_1\\|}{2\\|v_2\\|} \\le \\frac{1}{2}',
         explanation:
-          'Once $\\|v_1\\| \\le \\|v_2\\|$ and the shadow of $v_2$ onto $v_1$ is at most half of $v_1$, trigonometry forces $\\varphi$ between $60^\\circ$ and $120^\\circ$!',
+          'Once $\\|v_1\\| \\le \\|v_2\\|$ and the projection of $v_2$ onto $v_1$ is at most half of $\\|v_1\\|$, the angle $\\varphi$ lies between $60^\\circ$ and $120^\\circ$.',
       },
       {
         term: 'Exact unimodular steps',
@@ -1003,7 +1003,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       },
       {
         title: 'Check termination',
-        body: 'If $\\|v_2\\| < \\|v_1\\|$, loop back to Step 1. Because lengths are discrete positive numbers (square roots of integers for $\\mathbb{Z}^2$), this MUST stop — and at termination, $v_1$ is a shortest nonzero lattice vector!',
+        body: 'If $\\|v_2\\| < \\|v_1\\|$, loop back to Step 1. Because lengths are discrete positive numbers (square roots of integers for $\\mathbb{Z}^2$), this terminates, and $v_1$ is a shortest nonzero lattice vector.',
       },
     ],
     invariantsLatex: [
@@ -1033,7 +1033,7 @@ export const theoremGuides: Record<string, TheoremGuide> = {
       'Classifying positive-definite binary quadratic forms up to $\\mathrm{SL}_2(\\mathbb{Z})$ equivalence.',
     ],
     pitfallsLatex: [
-      'Stopping after one subtraction when the shortened $v_2$ becomes shorter than $v_1$ (you must swap and keep reducing!).',
+      'Stopping after one subtraction when the shortened $v_2$ becomes shorter than $v_1$ (swap and keep reducing).',
       'Assuming a Gauss-reduced basis must be orthogonal at $90^\\circ$ (angles like $60^\\circ$ or $75^\\circ$ are completely reduced).',
     ],
   },

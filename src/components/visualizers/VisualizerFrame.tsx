@@ -49,7 +49,7 @@ export function VisualizerFrame({
       <aside className="lg:col-span-4 flex flex-col justify-between gap-5 bg-white border border-slate-200 rounded-xl p-5">
         <div className="space-y-5">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <h2 className="text-sm font-semibold text-slate-900">Controls & Readouts</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Controls</h2>
             {onReset && (
               <button
                 type="button"
@@ -150,7 +150,7 @@ export function SegmentedOption<T extends string>({
             onClick={() => onChange(opt.value)}
             className={`flex-1 min-w-[60px] px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               value === opt.value
-                ? 'bg-white text-slate-900 shadow-xs'
+                ? 'bg-white text-slate-900'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >

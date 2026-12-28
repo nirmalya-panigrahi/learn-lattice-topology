@@ -217,13 +217,12 @@ export function HallDualityViz() {
         ]}
       />
       <p className="text-xs text-slate-600 leading-relaxed">
-        Click any vertex <MathTex math="a_i" /> and then click <MathTex math="b_j" /> to add or
-        remove an edge — or click directly on an edge to delete it. The worst Hall witness{' '}
-        <MathTex math="S" /> updates live.
+        Click <MathTex math="a_i" /> then <MathTex math="b_j" /> to toggle an edge, or click an edge
+        to remove it. The worst witness <MathTex math="S" /> updates live.
       </p>
       {selectedA !== null && (
         <div className="text-xs text-blue-700 bg-blue-50 px-3 py-2 rounded-lg">
-          Editing edges from <MathTex math={`a_{${selectedA + 1}}`} /> — tap any{' '}
+          Editing edges from <MathTex math={`a_{${selectedA + 1}}`} />: click any{' '}
           <MathTex math="b_j" /> node to toggle.
         </div>
       )}

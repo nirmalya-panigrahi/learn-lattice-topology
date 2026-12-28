@@ -1,4 +1,4 @@
-import {ChevronDown, ChevronUp, Lightbulb, RotateCcw} from 'lucide-react';
+import {ChevronDown, ChevronUp, RotateCcw} from 'lucide-react';
 import {useState} from 'react';
 import type {CompetitionProblem} from '../data/competitionProblems';
 import {MathText} from './MathTex';
@@ -44,10 +44,9 @@ function ProblemCard({problem, position, total}: ProblemCardProps) {
           {problem.hints.slice(0, hintsShown).map((hint, idx) => (
             <li
               key={idx}
-              className="bg-amber-50/70 border border-amber-200/80 rounded-lg px-4 py-3 text-sm text-slate-800 leading-relaxed"
+              className="border-l-2 border-amber-500 bg-amber-50/40 pl-3.5 pr-3 py-2.5 text-sm text-slate-800 leading-relaxed"
             >
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 mb-1">
-                <Lightbulb className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="block text-xs font-semibold text-amber-900 mb-1">
                 Hint {idx + 1} of {totalHints}
               </span>
               <p>
@@ -64,9 +63,8 @@ function ProblemCard({problem, position, total}: ProblemCardProps) {
           <button
             type="button"
             onClick={() => setHintsShown((count) => Math.min(totalHints, count + 1))}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
-            <Lightbulb className="w-4 h-4 shrink-0" aria-hidden="true" />
             Show hint {hintsShown + 1}
           </button>
         )}
@@ -114,7 +112,7 @@ function ProblemCard({problem, position, total}: ProblemCardProps) {
       {allHintsRevealed && showSolution && (
         <section
           aria-label={`Solution for ${problem.label}`}
-          className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3"
+          className="border-t border-slate-200 pt-4 space-y-3"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h4 className="text-xs font-semibold text-slate-700">Solution</h4>
@@ -149,11 +147,10 @@ interface CompetitionProblemsProps {
 export function CompetitionProblems({problems}: CompetitionProblemsProps) {
   if (problems.length === 0) {
     return (
-      <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-6 sm:p-8 text-center space-y-2">
+      <div className="border-t border-b border-slate-200 py-8 text-center space-y-2">
         <h3 className="text-sm font-semibold text-slate-900">No verified problems yet</h3>
         <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-          We only include past competition problems with a complete, verified published solution
-          that directly uses this concept. None are listed for this page yet.
+          Only past competition problems with a complete published solution using this concept are listed here.
         </p>
       </div>
     );

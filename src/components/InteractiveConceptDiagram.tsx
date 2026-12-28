@@ -190,7 +190,7 @@ export function InteractiveConceptDiagram({
                   ))}
                 </div>
 
-                <div className="p-3.5 bg-slate-50/80 border border-slate-100 rounded-lg space-y-1">
+                <div className="pt-3 border-t border-slate-100 space-y-1">
                   <div className="text-xs font-semibold text-slate-900">
                     <MathText text={currentStep.title} />
                   </div>

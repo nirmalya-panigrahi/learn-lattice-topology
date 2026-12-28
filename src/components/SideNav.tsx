@@ -55,7 +55,7 @@ export function SideNav({
           onClick={onToggle}
           aria-label="Open navigation"
           aria-expanded="false"
-          className="fixed top-4 left-4 z-40 p-2.5 bg-white border border-slate-200 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-50 shadow-xs transition-colors cursor-pointer"
+          className="fixed top-4 left-4 z-40 p-2.5 bg-white border border-slate-200 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
         >
           <PanelLeftOpen className="w-4 h-4" aria-hidden="true" />
         </button>

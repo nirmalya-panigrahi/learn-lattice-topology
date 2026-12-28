@@ -21,80 +21,80 @@ export const BASIC_TERMS_BY_TRACK: TrackTermGroup[] = [
         symbol: 'V,\\; E,\\; F',
         term: 'Vertex, edge, and face',
         explanation:
-          'A graph is just dots (vertices, count $V$) joined by lines (edges, count $E$). When drawn flat without crossings, the regions trapped between lines—including the outside region—are faces (count $F$).',
+          'A graph consists of dots (vertices, count $V$) joined by lines (edges, count $E$). In a flat drawing without crossings, the regions trapped between lines (including the outside region) are faces (count $F$).',
       },
       {
         symbol: '\\deg(v)',
         term: 'Degree & simple graph',
         explanation:
-          'A graph is simple if there are no self-loops and no doubled edges between the same two dots. The degree $\\deg(v)$ counts how many edges touch vertex $v$.',
+          'A graph is simple if it has no self-loops and no doubled edges between the same two vertices. The degree $\\deg(v)$ counts how many edges meet vertex $v$.',
       },
       {
         symbol: 'r \\ge 3',
         term: 'Cycle & girth',
         explanation:
-          'A cycle is a closed loop that walks back to its start without repeating vertices. The girth $r$ is simply the length of the shortest cycle in the graph (a triangle has $r = 3$; a square has $r = 4$).',
+          'A cycle is a closed loop that returns to its start without repeating vertices. The girth $r$ is the length of the shortest cycle (a triangle has $r = 3$; a square has $r = 4$).',
       },
       {
         symbol: 'g \\ge 0',
         term: 'Planar graph & genus',
         explanation:
-          'A graph is planar if you can draw it on a flat sheet (or sphere, $g = 0$) with zero crossing edges. The genus $g$ counts how many doughnut-like handles you must add so all crossings disappear.',
+          'A graph is planar if it can be drawn on a flat sheet (or sphere, $g = 0$) with no crossing edges. The genus $g$ is the number of handles needed so all crossings disappear.',
       },
       {
         symbol: 'A,\\; B',
         term: 'Bipartite graph',
         explanation:
-          'A graph whose dots split into two teams $A$ and $B$ so every edge goes between the two teams—never inside the same team. Bipartite graphs have no odd-length cycles.',
+          'A graph whose vertices split into two sets $A$ and $B$ so every edge goes between $A$ and $B$, never within the same set. Bipartite graphs have no odd cycles.',
       },
       {
         symbol: '\\nu,\\; \\tau,\\; \\alpha,\\; \\beta',
         term: 'Matching & cover numbers',
         explanation:
-          '$\\nu(G)$ is the largest number of non-touching edges (matching). $\\tau(G)$ is the size of the smallest set of vertices touching every edge (vertex cover). $\\alpha(G)$ is the size of the largest set of non-adjacent vertices, and $\\beta(G)$ is the size of the smallest set of edges touching every vertex.',
+          '$\\nu(G)$ is the largest number of non-touching edges (matching). $\\tau(G)$ is the smallest set of vertices touching every edge (vertex cover). $\\alpha(G)$ is the largest set of non-adjacent vertices, and $\\beta(G)$ is the smallest set of edges touching every vertex.',
       },
     ],
   },
   {
     id: 'lattices',
     title: 'Track 02 · Lattice Geometry Basics',
-    subtitle: 'Words and symbols you will see in the 9 grid concepts.',
+    subtitle: 'Words and symbols used in the 9 lattice concepts.',
     terms: [
       {
         symbol: '\\mathbb{Z}^n,\\; \\Lambda',
         term: 'Lattice',
         explanation:
-          'An evenly spaced, repeating grid of points stretching forever. $\\mathbb{Z}^2$ is the ordinary square integer dot grid $(x, y)$ where $x, y$ are whole numbers; $\\Lambda$ stands for any tilted or stretched grid.',
+          'An evenly spaced, repeating grid of points. $\\mathbb{Z}^2$ is the integer dot grid $(x, y)$ with whole-number coordinates; $\\Lambda$ denotes any tilted or stretched grid.',
       },
       {
         symbol: 'B = [v_1, v_2]',
         term: 'Basis & unimodular',
         explanation:
-          'A basis is a pair of starter arrows $(v_1, v_2)$ whose whole-number steps $a v_1 + b v_2$ reach every dot in the grid. A change of basis is unimodular if its integer matrix has determinant $\\pm 1$—meaning no dots are lost.',
+          'A basis is a pair of vectors $(v_1, v_2)$ whose integer combinations $a v_1 + b v_2$ reach every dot in the lattice. A basis change is unimodular if its integer matrix has determinant $\\pm 1$, keeping every dot.',
       },
       {
         symbol: 'F,\\; \\det(\\Lambda)',
         term: 'Fundamental cell & covolume',
         explanation:
-          'The parallelogram spanned by one basis is a fundamental domain $F$—copying it side by side tiles the whole plane with no gaps. Its area (or volume in 3D) is the covolume $\\det(\\Lambda)$.',
+          'The parallelogram spanned by a basis is a fundamental domain $F$; its translates tile the plane with no gaps. Its area (or volume in 3D) is the covolume $\\det(\\Lambda)$.',
       },
       {
         symbol: '\\gcd(a, b) = 1',
         term: 'Coprime & visible point',
         explanation:
-          'Two integers are coprime if their only positive shared divisor is $1$ (so the fraction $a/b$ is fully reduced). From $(0, 0)$, you can see a grid dot $(b, a)$ clearly only when $\\gcd(b, a) = 1$.',
+          'Two integers are coprime if their only positive common divisor is $1$, so $a/b$ is reduced. From $(0, 0)$, a grid point $(b, a)$ is visible only when $\\gcd(b, a) = 1$.',
       },
       {
         symbol: 'K = -K',
         term: 'Convex & centrally symmetric',
         explanation:
-          'A shape $K$ is convex if the straight segment between any two points inside $K$ stays inside $K$ (no dents). It is centrally symmetric if every point $x \\in K$ has its mirror point $-x$ across $(0, 0)$ also inside $K$.',
+          'A set $K$ is convex if the segment between any two points of $K$ stays inside $K$. It is centrally symmetric if $x \\in K$ implies $-x \\in K$.',
       },
       {
         symbol: '\\langle v_1, v_2 \\rangle',
         term: 'Length & dot product',
         explanation:
-          '$\\|v\\| = \\sqrt{x^2 + y^2}$ is a vector’s ordinary length. The dot product $\\langle v_1, v_2 \\rangle = x_1 x_2 + y_1 y_2$ measures how much two arrows point in the same direction (it equals $0$ when they meet at $90^\\circ$).',
+          '$\\|v\\| = \\sqrt{x^2 + y^2}$ is the Euclidean length of $v$. The dot product $\\langle v_1, v_2 \\rangle = x_1 x_2 + y_1 y_2$ equals $0$ when two vectors meet at $90^\\circ$.',
       },
     ],
   },
